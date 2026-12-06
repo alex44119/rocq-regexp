@@ -4,7 +4,7 @@
 *)
 
 (** The goal of this file is to construct a computational function
-[acceptb:regexp->word->bool] that computes whether a 
+[acceptb: regexp -> word -> bool] that computes whether a 
 given word is accepted by a given regexp *)
 
 (** The function [acceptb] will be a computational version of
@@ -66,7 +66,7 @@ End DefSplit.
 
 (** Given a word [w], the goal of this section 
 is to generate all possible partitions 
-[(w1, w2, ...,  wn)] such that [w = w1++w2++...++wn].
+[(w1,w2,...,wn)] such that [w=w1++w2++...++wn].
 
 Then, the lemma [splits_iff_valid] shows that the 
 function [generate_all_splits] is both sound and exhaustive.
@@ -117,7 +117,7 @@ Section DefParts.
     - constructor; [discriminate | assumption].
   Qed.
 
-  (** Decomposition of a valid partition of [e :: w]. *)
+  (** Decomposition of a valid partition of [e::w]. *)
   Lemma back_parts e w ps :
     is_valid_parts (e :: w) ps ->
     (exists ps', is_valid_parts w ps' /\ ps = add_in e ps')
@@ -170,15 +170,10 @@ End DefParts.
 (** Now that [generate_all_splits] and
 [generate_all_parts] have been defined 
 along with correction lemmas, we can now 
-define [acceptb (r : regexp) (w : word) : bool]
+define [acceptb: regexp -> word -> bool]
 by matching on [r].
-- When matching [Seq r1 r2], we check if there exist
-some [(w1, w2)] in [generate_all_splits w], 
-such that [w1] is accepted by [r1] and [w2] is 
-accepted by [r2].
-- When matching [Rep r'], we check if there exist
-some partition in [generate_all_parts w], 
-such that all parts are accepted by [r'].
+- When matching [Seq r1 r2], we check if there exist some [(w1,w2)] in [generate_all_splits w], such that [w1] is accepted by [r1] and [w2] is accepted by [r2].
+- When matching [Rep r'], we check if there exist some partition in [generate_all_parts w], such that all parts are accepted by [r'].
 *)
 
 Section RegAccept.

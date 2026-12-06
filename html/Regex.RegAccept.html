@@ -29,7 +29,7 @@
 <div class="paragraph"> </div>
 
  The goal of this file is to construct a computational function
-<span class="inlinecode"><a class="idref" href="Regex.RegAccept.html#acceptb"><span class="id" title="definition">acceptb</span></a>:<a class="idref" href="Regex.Reg.html#regexp"><span class="id" title="abbreviation">regexp</span></a>→<a class="idref" href="Regex.Reg.html#word"><span class="id" title="abbreviation">word</span></a>→<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#bool"><span class="id" title="inductive">bool</span></a></span> that computes whether a 
+<span class="inlinecode">&lt;&lt;</span> <span class="inlinecode"><a class="idref" href="Regex.RegAccept.html#acceptb"><span class="id" title="definition">acceptb</span></a>:</span> <span class="inlinecode"><a class="idref" href="Regex.Reg.html#regexp"><span class="id" title="abbreviation">regexp</span></a></span> <span class="inlinecode">→</span> <span class="inlinecode"><a class="idref" href="Regex.Reg.html#word"><span class="id" title="abbreviation">word</span></a></span> <span class="inlinecode">→</span> <span class="inlinecode"><a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#bool"><span class="id" title="inductive">bool</span></a></span> <span class="inlinecode">&gt;&gt;</span> that computes whether a 
 given word is accepted by a given regexp 
 <div class="paragraph"> </div>
 
@@ -118,7 +118,7 @@ function <span class="inlinecode"><a class="idref" href="Regex.RegAccept.html#ge
 
  Given a word <span class="inlinecode"><span class="id" title="var">w</span></span>, the goal of this section 
 is to generate all possible partitions 
-<span class="inlinecode">(<span class="id" title="var">w1</span>,</span> <span class="inlinecode"><span class="id" title="var">w2</span>,</span> <span class="inlinecode">...,</span>  <span class="inlinecode"><span class="id" title="var">wn</span>)</span> such that <span class="inlinecode"><span class="id" title="var">w</span></span> <span class="inlinecode">=</span> <span class="inlinecode"><span class="id" title="var">w1</span>++<span class="id" title="var">w2</span>++...++<span class="id" title="var">wn</span></span>.
+<span class="inlinecode">(<span class="id" title="var">w1</span>,<span class="id" title="var">w2</span>,...,<span class="id" title="var">wn</span>)</span> such that <span class="inlinecode"><span class="id" title="var">w</span>=<span class="id" title="var">w1</span>++<span class="id" title="var">w2</span>++...++<span class="id" title="var">wn</span></span>.
 
 <div class="paragraph"> </div>
 
@@ -195,7 +195,7 @@ Put <span class="inlinecode"><span class="id" title="var">e</span></span> in a n
 </div>
 
 <div class="doc">
-Decomposition of a valid partition of <span class="inlinecode"><span class="id" title="var">e</span></span> <span class="inlinecode">::</span> <span class="inlinecode"><span class="id" title="var">w</span></span>. 
+Decomposition of a valid partition of <span class="inlinecode"><span class="id" title="var">e</span>::<span class="id" title="var">w</span></span>. 
 </div>
 <div class="code">
 &nbsp;&nbsp;<span class="id" title="keyword">Lemma</span> <a id="back_parts" class="idref" href="#back_parts"><span class="id" title="lemma">back_parts</span></a> <a id="e:28" class="idref" href="#e:28"><span class="id" title="binder">e</span></a> <a id="w:29" class="idref" href="#w:29"><span class="id" title="binder">w</span></a> <a id="ps:30" class="idref" href="#ps:30"><span class="id" title="binder">ps</span></a> :<br/>
@@ -258,23 +258,16 @@ Decomposition of a valid partition of <span class="inlinecode"><span class="id" 
  Now that <span class="inlinecode"><a class="idref" href="Regex.RegAccept.html#generate_all_splits"><span class="id" title="definition">generate_all_splits</span></a></span> and
 <span class="inlinecode"><a class="idref" href="Regex.RegAccept.html#generate_all_parts"><span class="id" title="definition">generate_all_parts</span></a></span> have been defined 
 along with correction lemmas, we can now 
-define <span class="inlinecode"><a class="idref" href="Regex.RegAccept.html#acceptb"><span class="id" title="definition">acceptb</span></a></span> <span class="inlinecode">(<span class="id" title="var">r</span></span> <span class="inlinecode">:</span> <span class="inlinecode"><a class="idref" href="Regex.Reg.html#regexp"><span class="id" title="abbreviation">regexp</span></a>)</span> <span class="inlinecode">(<span class="id" title="var">w</span></span> <span class="inlinecode">:</span> <span class="inlinecode"><a class="idref" href="Regex.Reg.html#word"><span class="id" title="abbreviation">word</span></a>)</span> <span class="inlinecode">:</span> <span class="inlinecode"><a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#bool"><span class="id" title="inductive">bool</span></a></span>
+define <span class="inlinecode"><a class="idref" href="Regex.RegAccept.html#acceptb"><span class="id" title="definition">acceptb</span></a>:</span> <span class="inlinecode"><a class="idref" href="Regex.Reg.html#regexp"><span class="id" title="abbreviation">regexp</span></a></span> <span class="inlinecode">→</span> <span class="inlinecode"><a class="idref" href="Regex.Reg.html#word"><span class="id" title="abbreviation">word</span></a></span> <span class="inlinecode">→</span> <span class="inlinecode"><a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#bool"><span class="id" title="inductive">bool</span></a></span>
 by matching on <span class="inlinecode"><span class="id" title="var">r</span></span>.
 <ul class="doclist">
-<li> When matching <span class="inlinecode"><a class="idref" href="Regex.Reg.html#Seq"><span class="id" title="constructor">Seq</span></a></span> <span class="inlinecode"><span class="id" title="var">r1</span></span> <span class="inlinecode"><span class="id" title="var">r2</span></span>, we check if there exist
+<li> When matching <span class="inlinecode"><a class="idref" href="Regex.Reg.html#Seq"><span class="id" title="constructor">Seq</span></a></span> <span class="inlinecode"><span class="id" title="var">r1</span></span> <span class="inlinecode"><span class="id" title="var">r2</span></span>, we check if there exist some <span class="inlinecode">(<span class="id" title="var">w1</span>,<span class="id" title="var">w2</span>)</span> in <span class="inlinecode"><a class="idref" href="Regex.RegAccept.html#generate_all_splits"><span class="id" title="definition">generate_all_splits</span></a></span> <span class="inlinecode"><span class="id" title="var">w</span></span>, such that <span class="inlinecode"><span class="id" title="var">w1</span></span> is accepted by <span class="inlinecode"><span class="id" title="var">r1</span></span> and <span class="inlinecode"><span class="id" title="var">w2</span></span> is accepted by <span class="inlinecode"><span class="id" title="var">r2</span></span>.
+
+</li>
+<li> When matching <span class="inlinecode"><a class="idref" href="Regex.Reg.html#Rep"><span class="id" title="constructor">Rep</span></a></span> <span class="inlinecode"><span class="id" title="var">r'</span></span>, we check if there exist some partition in <span class="inlinecode"><a class="idref" href="Regex.RegAccept.html#generate_all_parts"><span class="id" title="definition">generate_all_parts</span></a></span> <span class="inlinecode"><span class="id" title="var">w</span></span>, such that all parts are accepted by <span class="inlinecode"><span class="id" title="var">r'</span></span>.
 
 </li>
 </ul>
-some <span class="inlinecode">(<span class="id" title="var">w1</span>,</span> <span class="inlinecode"><span class="id" title="var">w2</span>)</span> in <span class="inlinecode"><a class="idref" href="Regex.RegAccept.html#generate_all_splits"><span class="id" title="definition">generate_all_splits</span></a></span> <span class="inlinecode"><span class="id" title="var">w</span></span>, 
-such that <span class="inlinecode"><span class="id" title="var">w1</span></span> is accepted by <span class="inlinecode"><span class="id" title="var">r1</span></span> and <span class="inlinecode"><span class="id" title="var">w2</span></span> is 
-accepted by <span class="inlinecode"><span class="id" title="var">r2</span></span>.
-<ul class="doclist">
-<li> When matching <span class="inlinecode"><a class="idref" href="Regex.Reg.html#Rep"><span class="id" title="constructor">Rep</span></a></span> <span class="inlinecode"><span class="id" title="var">r'</span></span>, we check if there exist
-
-</li>
-</ul>
-some partition in <span class="inlinecode"><a class="idref" href="Regex.RegAccept.html#generate_all_parts"><span class="id" title="definition">generate_all_parts</span></a></span> <span class="inlinecode"><span class="id" title="var">w</span></span>, 
-such that all parts are accepted by <span class="inlinecode"><span class="id" title="var">r'</span></span>.
 
 </div>
 <div class="code">
