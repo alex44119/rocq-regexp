@@ -1,24 +1,24 @@
-(** * Regular Expression Accept Function (RegAccept)
-    This file implements `accept` function from:
+(** * Accept Function for regexps
+    This file implements [accept] function from:
     "A Play on Regular Expressions" — Fischer, Huch, and Wilke (ICFP 2010).
 *)
 
 (** The goal of this file is to construct a computational function
-[acceptb (r : regexp) (w : word) : bool] that computes whether a 
+[acceptb:regexp->word->bool] that computes whether a 
 given word is accepted by a given regexp *)
 
-(** The function [acceptb] will be similar to [language_of] but only
-with fully computable components since we must return a boolean. *)
+(** The function [acceptb] will be a computational version of
+[language_of] since we must return a boolean. *)
 
 From Stdlib Require Import Bool List Lia.
-From MarkedRegex Require Import Reg Util.
+From Regex Require Import Reg Util.
 Import ListNotations. 
 
 (** ** Splitting a word in two *)
 
 (** Given a word [w], the goal of this section 
-is to generate all possible pairs [(w1, w2)] such 
-that [w = w1++w2].
+is to generate all possible pairs [(w1,w2)] such 
+that [w=w1++w2].
 
 The lemma [splits_iff_valid] shows that the 
 function [generate_all_splits] is both sound and exhaustive.
@@ -165,6 +165,22 @@ Section DefParts.
 
 End DefParts.
 
+(** ** Defining the goal function : [acceptb]. *)
+
+(** Now that [generate_all_splits] and
+[generate_all_parts] have been defined 
+along with correction lemmas, we can now 
+define [acceptb (r : regexp) (w : word) : bool]
+by matching on [r].
+- When matching [Seq r1 r2], we check if there exist
+some [(w1, w2)] in [generate_all_splits w], 
+such that [w1] is accepted by [r1] and [w2] is 
+accepted by [r2].
+- When matching [Rep r'], we check if there exist
+some partition in [generate_all_parts w], 
+such that all parts are accepted by [r'].
+*)
+
 Section RegAccept.
 
   Context {A : Type}.
@@ -279,15 +295,20 @@ Section RegAccept.
           apply IHr.
           apply Hp_true.
           exact Hwi.
-      + intro H. apply existsb_exists. destruct H as [ws [Hconcat Hlang]].
-        pose proof (concat_clean A w ws Hconcat).
-        destruct X as [ws' [H1 [H2 H3]]].
+      + intro H.
+        destruct H as [ws [Hconcat Hlang]].
+        set (ws' := filter (fun x => negb (match x with [] => true | _ => false end)) ws).
+        apply existsb_exists.
         exists ws'. split.
         * apply (proj1 (parts_iff_valid w ws')).
-          exact (conj H1 H2).
+          split.
+          -- unfold ws'. rewrite concat_filter_nonempty. exact Hconcat.
+          -- unfold ws'. apply Forall_forall. intros x Hx.
+             apply filter_In in Hx. destruct Hx as [_ Hx].
+             destruct x as [| a x']; [discriminate | discriminate].
         * apply forallb_forall. intros wi Hwi.
           apply IHr. apply Hlang.
-          apply ((proj1 (Forall_forall _ _)) H3).
+          unfold ws' in Hwi. apply filter_In in Hwi. destruct Hwi as [Hwi _].
           exact Hwi.
   Qed.
   

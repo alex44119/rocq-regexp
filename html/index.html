@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, minimum-scale=1,user-scalable=no" name="viewport"/>
+<meta content="undefined - microjam page" name="description"/>
+<link href="https://cdn.jsdelivr.net/npm/highlight.js/styles/vs.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/markdown-it-texmath/css/texmath.min.css" rel="stylesheet"/>
+<link href="https://perso.telecom-paristech.fr/amartinez-23/style.css" rel="stylesheet"/>
+<link href="../style_cours.css" rel="stylesheet"/>
+<title>A Play on Regular Expressions</title>
+</head>
+<body id="top">
+<header>
+</header>
+<main>
+<span aria-hidden="true" data-config='{"darkModeTheme":"vscode","lightModeTheme":"vscode","maxTextSize":50000,"clickDrag":"alt","showControls":"onHoverOrFocus","resizable":true,"maxHeight":""}' id="markdown-mermaid"></span>
+<div dir="auto"></div>
+<div id="header">
+<nav class="topnav">
+<a href="toc.html">Table of contents</a>
+<a href="index.html">Index</a>
+</nav>
+</div>
+<h1 dir="auto" id="regular-expressions-in-rocq">Regular Expressions in Rocq</h1>
+<p dir="auto"><a href="https://github.com/alex44119/rocq-marked-regexp"><img alt="GitHub" data-src="https://img.shields.io/badge/GitHub-depot-blue?logo=github" src="https://img.shields.io/badge/GitHub-depot-blue?logo=github"/></a></p>
+<h2 dir="auto" id="description">Description</h2>
+<p dir="auto">The project formalizes a variant of regular expressions in Rocq, following the paper
+<em><a href="http://sebfisch.github.io/haskell-regexp/regexp-play.pdf">A Play on Regular Expressions</a></em> <a href="http://sebfisch.github.io/haskell-regexp/regexp-play.pdf">by Fischer, Huch, and Wilke (ICFP 2010)</a>.</p>
+<h2 dir="auto" id="index">Index</h2>
+<h3 dir="auto" id="regv"><a href="Regex.Reg.html">Reg.v</a></h3>
+<p dir="auto">This first file presents the syntax and the semantics we will be using in this project.
+It defines what is a <em>Regular Expression</em> (or <em>regexp</em> for short), and what it means for a word to be <em>accepted</em> by a regexp.</p>
+<h3 dir="auto" id="regacceptv"><a href="Regex.RegAccept.html">RegAccept.v</a></h3>
+<p dir="auto">The goal of <a href="Regex.RegAccept.html">RegAccept.v</a> is to define a function
+<code>acceptb (r : regexp) (w : word) : bool</code>, that computes whether <code>w</code> is
+accepted by <code>r</code> or not. We then prove its correctness using the semantics
+of <a href="Regex.Reg.html">Reg.v</a>.</p>
+<h3 dir="auto" id="utilv"><a href="Regex.Util.html">Util.v</a></h3>
+<p dir="auto">This file presents some useful tactics or results that are considered too specific to be put on
+<a href="Regex.Reg.html">Reg.v</a> or <a href="Regex.RegAccept.html">RegAccept.v</a>.</p>
+<h3 dir="auto" id="extractionv"><a href="Regex.Extraction.html">Extraction.v</a></h3>
+<p dir="auto">This files extracts <code>acceptb : regexp -&gt; word -&gt; bool</code>
+defined in <a href="Regex.RegAccept.html">RegAccept.v</a> in Ocaml.</p>
+<h2 dir="auto" id="reproducibility">Reproducibility</h2>
+<h3 dir="auto" id="environment">Environment</h3>
+<ul dir="auto">
+<li dir="auto"><strong>OCaml version:</strong> 4.14.2</li>
+<li dir="auto"><strong>Rocq version:</strong> 9.3.0</li>
+<li dir="auto"><strong>Opam version:</strong> 2.3.0</li>
+</ul>
+<pre><code class="code-line language-bash" dir="auto">$ rocq --version
+The Rocq Prover, version 9.3
+compiled with OCaml 4.14.2
+$ opam --version
+2.3.0
+</code></pre>
+<h3 dir="auto" id="verification">Verification</h3>
+<p dir="auto">After running <code>make</code> and <code>make doc</code>, the build should finish without errors.</p>
+<p dir="auto">Expected output (ending lines):</p>
+<pre><code class="code-line language-bash" dir="auto">$ make
+rocq makefile -f _RocqProject -o Makefile.rocq
+ROCQ DEP VFILES
+ROCQ compile theories/Util.v
+ROCQ compile theories/Reg.v
+ROCQ compile theories/RegAccept.v
+ROCQ compile theories/Extraction.v
+$ make doc
+COQDOC -d html 
+&lt;h1&gt;A Play on Regular Expressions&lt;/h1&gt;
+</code></pre>
+<h2 dir="auto" id="license">License</h2>
+<p dir="auto">This project is licensed under the <a href="LICENSE">MIT License</a>.</p>
+<p dir="auto">© 2026 Alex Martinez Rivera</p>
+</main>
+<script class="alreadyPresent" type="module">
+    import * as pdfjsLib from "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.0.379/build/pdf.mjs";
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.0.379/build/pdf.worker.mjs";
+
+    document.addEventListener("DOMContentLoaded", async () => {
+
+        // ✅ 1️⃣ Render PDFs FIRST
+        await renderPDFs();
+
+        // ✅ 2️⃣ Then setup toggles
+        setupToggles();
+    });
+
+
+    // ===============================
+    // PDF RENDERING
+    // ===============================
+    async function renderPDFs() {
+
+        const containers = document.querySelectorAll(".pdfjs-container");
+
+        for (const container of containers) {
+
+            const url = container.dataset.pdf;
+            const pdf = await pdfjsLib.getDocument(url).promise;
+
+            for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+
+                const page = await pdf.getPage(pageNum);
+
+                const canvas = document.createElement("canvas");
+                const context = canvas.getContext("2d");
+
+                const viewport = page.getViewport({ scale: 1 });
+
+                const outputScale = window.devicePixelRatio || 1;
+                const scale =
+                    (container.clientWidth / viewport.width) * outputScale;
+
+                const scaledViewport = page.getViewport({ scale });
+
+                canvas.width = scaledViewport.width;
+                canvas.height = scaledViewport.height;
+
+                canvas.style.width =
+                    scaledViewport.width / outputScale + "px";
+                canvas.style.height =
+                    scaledViewport.height / outputScale + "px";
+
+                container.appendChild(canvas);
+
+                await page.render({
+                    canvasContext: context,
+                    viewport: scaledViewport
+                }).promise;
+            }
+        }
+    }
+
+
+    // ===============================
+    // TOGGLES
+    // ===============================
+    function setupToggles() {
+
+        const setupToggle = (selector, showText, hideText) => {
+            document.querySelectorAll(selector).forEach(div => {
+
+                div.style.display = "none";
+
+                const btn = document.createElement("button");
+                btn.textContent = showText;
+                btn.className = "sepia-btn";
+
+                btn.addEventListener("click", () => {
+                    const isHidden = div.style.display === "none";
+                    div.style.display = isHidden ? "block" : "none";
+                    btn.textContent = isHidden ? hideText : showText;
+                });
+
+                div.parentNode.insertBefore(btn, div);
+            });
+        };
+
+        setupToggle("div.solution", "Afficher la solution", "Cacher la solution");
+        setupToggle("div.indice", "Afficher l'indice", "Cacher l'indice");
+        setupToggle("div.correction", "Afficher la correction", "Cacher la correction");
+        setupToggle("div.resultats", "Voir les résultats", "Cacher les résultats");
+        setupToggle("div.shownotes", "👀 Show notes", "👀 Hide notes");
+        setupToggle("div.archive", "Show archived", "Hide archived");
+    }
+
+    // ===============================
+    // IMPORTER FICHIERS HTML EXTERNES
+    // ===============================
+    document.addEventListener("DOMContentLoaded", async () => {
+        // Sélectionne tous les <div> dont la classe commence par "import_"
+        const blocs = document.querySelectorAll('div[class^="import_"], div[class*=" import_"]');
+
+        const chargements = Array.from(blocs).map(async (bloc) => {
+            // Recherche la classe de la forme import_NOMDUFICHIER
+            const classeImport = Array.from(bloc.classList)
+                .find(classe => classe.startsWith("import_"));
+
+            if (!classeImport) {
+                return;
+            }
+
+            // Récupère le nom du fichier après "import_"
+            const nomFichier = classeImport.substring("import_".length);
+            const cheminFichier = `${nomFichier}.html`;
+
+            try {
+                const reponse = await fetch(cheminFichier);
+
+                if (!reponse.ok) {
+                    throw new Error(`Erreur HTTP ${reponse.status}`);
+                }
+
+                const contenu = await reponse.text();
+
+                // Insère le contenu HTML dans le div
+                bloc.innerHTML = contenu;
+            } catch (erreur) {
+                console.error(`Impossible de charger ${cheminFichier}`, erreur);
+                bloc.innerHTML = `<!-- Impossible de charger ${cheminFichier} -->`;
+            }
+        });
+
+        await Promise.all(chargements);
+    });
+</script>
+<style>
+    .pdfjs-container {
+        width: 100%;
+        margin: 2rem 0;
+    }
+
+    .pdfjs-container canvas {
+        width: 100%;
+        height: auto;
+        display: block;
+        margin-bottom: 1.5rem;
+    }
+
+    .textLayer {
+        pointer-events: auto;
+    }
+
+    .textLayer span {
+        position: absolute;
+        white-space: pre;
+        transform-origin: 0% 0%;
+    }
+
+    .back-to-menu {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+    }
+
+  /* @import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap'); */
+  @font-face {
+    font-family: 'Source Code Pro';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(https://fonts.gstatic.com/s/sourcecodepro/v31/HI_SiYsKILxRpg3hIP6sJ7fM7PqlPevWnsUnxg.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  code{
+    font-family: 'Source Code Pro', monospace;
+  }
+
+/* Pour ROCQ : Oui c'est long désolé */
+
+  code.language-rocq {
+    display: block;
+    box-sizing: border-box;
+
+    line-height: 1.6;
+
+    color: #000000;
+
+    background: linear-gradient(
+      0deg,
+      #fdf6f2,
+      #fff6f3,
+      #fff5f3,
+      #fcf1f0,
+      #faf7f7
+    );
+
+    padding: 20px;
+    border-radius: 10px;
+    margin: 10px 0 30px;
+
+    white-space: pre-wrap;
+    overflow-x: auto;
+  }
+
+  .code-line{
+    font-size: 15px;
+  }
+  /*
+   * Tous les mots composés de lettres sont bleus par défaut.
+   */
+  .language-rocq code .rocq-word, code.language-rocq .rocq-word {
+    color: #3803bc;
+  }
+
+  /*
+   * Les mots-clés sont orange et en gras.
+   */
+  .language-rocq code .rocq-keyword, code.language-rocq .rocq-keyword {
+    color: #ff540a;
+    font-weight: bold;
+  }
+
+  /*
+   * Commentaires Rocq.
+   */
+  .language-rocq code .rocq-comment, code.language-rocq .rocq-comment {
+    color: #777777;
+    font-style: italic;
+  }
+
+  /*
+   * Chaînes de caractères.
+   */
+  .language-rocq code .rocq-string, code.language-rocq .rocq-string {
+    color: #008000;
+  }
+</style>
+<script>
+  (() => {
+    /*
+     * Liste modifiable des mots-clés Rocq.
+     *
+     * Vous pouvez ajouter ou supprimer des mots très facilement.
+     */
+    const ROCQ_KEYWORDS = [
+      'Arguments',
+      'Axiom',
+      'Check',
+      'Class',
+      'CoFixpoint',
+      'Compute',
+      'Constructor',
+      'Context',
+      'Corollary',
+      'Definition',
+      'Derive',
+      'End',
+      'Example',
+      'Export',
+      'Fact',
+      'Fixpoint',
+      'Focus',
+      'From',
+      'Global',
+      'Goal',
+      'Hypothesis',
+      'Hypotheses',
+      'Import',
+      'Inductive',
+      'Instance',
+      'Lemma',
+      'Load',
+      'Local',
+      'Module',
+      'Notation',
+      'Open',
+      'Parameter',
+      'Polymorphic',
+      'Print',
+      'Proof',
+      'Proposition',
+      'Record',
+      'Require',
+      'Rewrite',
+      'Scheme',
+      'Search',
+      'Section',
+      'Set',
+      'SProp',
+      'Structure',
+      'Theorem',
+      'Univ',
+      'Type',
+      'Unset',
+      'Variable',
+      'Variables',
+      'as',
+      'at',
+      'constr',
+      'else',
+      'exact',
+      'forall',
+      'fun',
+      'if',
+      'in',
+      'is',
+      'let',
+      'match',
+      'return',
+      'with',
+      'where'
+    ];
+
+    /*
+     * Correction automatique d'une éventuelle faute dans la liste.
+     * Vous pouvez simplement supprimer cette ligne et corriger le tableau
+     * si vous copiez le code tel quel.
+     */
+    const keywords = ROCQ_KEYWORDS.filter(Boolean);
+
+    /*
+     * Transforme un texte en HTML sûr.
+     * Cela empêche qu'un éventuel "<" présent dans le code soit interprété
+     * comme une vraie balise HTML.
+     */
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, '&#039;');
+    }
+
+    /*
+     * Crée une expression régulière à partir de la liste des mots-clés.
+     */
+    function createKeywordRegex(keywordList) {
+      const escapedKeywords = keywordList
+        .sort((a, b) => b.length - a.length)
+        .map(keyword =>
+          keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+        );
+
+      return new RegExp(
+        `\\b(?:${escapedKeywords.join('|')})\\b`,
+        'g'
+      );
+    }
+
+    /*
+     * Surligne le contenu d'un bloc Rocq.
+     */
+    function highlightRocq(element) {
+      const source = element.textContent;
+      const keywordRegex = createKeywordRegex([...keywords]);
+
+      /*
+       * On découpe le code en trois catégories principales :
+       *
+       * 1. Commentaires Rocq : (* ... *)
+       * 2. Chaînes de caractères : "..."
+       * 3. Le reste du code
+       */
+      const tokenRegex = /(\(\*[\s\S]*?\*\)|"(?:\\.|[^"\\])*")/g;
+
+      let html = '';
+      let lastIndex = 0;
+      let match;
+
+      while ((match = tokenRegex.exec(source)) !== null) {
+        /*
+         * Partie normale située avant le commentaire ou la chaîne.
+         */
+        html += highlightNormalCode(
+          source.slice(lastIndex, match.index),
+          keywordRegex
+        );
+
+        const token = match[0];
+
+        if (token.startsWith('(*')) {
+          html += `<span class="rocq-comment">${escapeHtml(token)}</span>`;
+        } else {
+          html += `<span class="rocq-string">${escapeHtml(token)}</span>`;
+        }
+
+        lastIndex = tokenRegex.lastIndex;
+      }
+
+      /*
+       * Dernière partie du code.
+       */
+      html += highlightNormalCode(
+        source.slice(lastIndex),
+        keywordRegex
+      );
+
+      element.innerHTML = html;
+    }
+
+    /*
+     * Surligne le code qui n'est ni un commentaire ni une chaîne.
+     */
+    function highlightNormalCode(text, keywordRegex) {
+      let result = '';
+      let lastIndex = 0;
+
+      /*
+       * Tous les mots composés de lettres sont repérés.
+       * Les mots-clés seront ensuite traités en priorité.
+       */
+      const wordRegex = /[A-Za-zÀ-ÖØ-öø-ÿ]+/g;
+      let match;
+
+      while ((match = wordRegex.exec(text)) !== null) {
+        result += escapeHtml(text.slice(lastIndex, match.index));
+
+        const word = match[0];
+
+        if (keywordRegex.test(word)) {
+          result += `<span class="rocq-keyword">${escapeHtml(word)}</span>`;
+        } else {
+          result += `<span class="rocq-word">${escapeHtml(word)}</span>`;
+        }
+
+        /*
+         * Il faut réinitialiser lastIndex pour les prochaines recherches.
+         */
+        keywordRegex.lastIndex = 0;
+
+        lastIndex = wordRegex.lastIndex;
+      }
+
+      result += escapeHtml(text.slice(lastIndex));
+
+      return result;
+    }
+
+    /*
+     * Initialise tous les blocs language-rocq présents dans la page.
+     */
+    function initRocqHighlighting() {
+      const blocks = document.querySelectorAll('.language-rocq code, code.language-rocq');
+
+      blocks.forEach(highlightRocq);
+    }
+
+    /*
+     * Exécution lorsque le document HTML est chargé.
+     */
+    if (document.readyState === 'loading') {
+      document.addEventListener(
+        'DOMContentLoaded',
+        initRocqHighlighting
+      );
+    } else {
+      initRocqHighlighting();
+    }
+  })();
+</script></body>
+</html>

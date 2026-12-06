@@ -5,9 +5,11 @@
 From Stdlib Require Import List Arith Lia.
 Import ListNotations.
 
-  (* ------------------------------------------------------------ *)
-  (*                 strong_induction tactic                      *)
-  (* ------------------------------------------------------------ *)
+(** ** Defining a new tactic for strong inductions *)
+
+(** This new tactic [strong_induction] is very
+useful to prove properties on lists or integers
+that cannot be proved with simple induction. *)
 
 Theorem strong_induction_nat :
   forall P : nat -> Prop,
@@ -72,10 +74,7 @@ Ltac strong_induction x :=
       induction x using strong_induction_list
   end.
 
-
-  (* ------------------------------------------------------------ *)
-  (*             useful lemmas that should be standard            *)
-  (* ------------------------------------------------------------ *)
+(** ** Useful lemmas about [firstn] and [skipn] that should be standard *)
 
 Lemma firstn_length_concat : forall (A : Type) (w1 w2 : list A),
   firstn (length w1) (w1 ++ w2) = w1.
@@ -98,42 +97,13 @@ Proof.
     reflexivity.
 Qed.
 
-Fixpoint filter_clean (A : Type) (ws : list (list A)) : list (list A) :=
-  match ws with
-    |[] => []
-    |h::t => let ws' := filter_clean A t in 
-      match h with
-        |[] => ws'
-        |h_h::t_h => (h_h::t_h)::ws'
-      end
-  end.
+(** ** Helper lemma for the correctness of accept. *)
 
-Lemma concat_clean (A : Type) (w : list A) (ws : list (list A)) (Hws : concat ws = w):
-  {ws' : list (list A) | concat ws' = w
-                        /\ Forall (fun p : list A => p <> []) ws'
-                        /\ Forall (fun p : list A => In p ws) ws'}.
+Lemma concat_filter_nonempty {A} (ws : list (list A)) :
+  concat (filter (fun x => negb (match x with [] => true | _ => false end)) ws)
+  = concat ws.
 Proof.
-  refine (exist _ (filter_clean A ws) _).
-  repeat split.
-  - generalize w, Hws. clear w Hws.
-    induction ws as [|x xs IH]; simpl in *.
-    + intros. apply Hws.
-    + destruct x as [|a x']; simpl.
-      * intros. apply IH.
-        simpl in Hws. apply Hws.
-      * assert (concat xs = concat xs) by reflexivity.
-        pose proof (IH (concat xs) H). clear H IH.
-        rewrite H0.
-        intros. apply Hws.
-  - clear Hws. clear w. induction ws.
-    + simpl. constructor.
-    + case a. simpl. apply IHws.
-      simpl. intros. constructor. discriminate. apply IHws.
-  - clear Hws. clear w. induction ws.
-    + simpl. constructor.
-    + case a. simpl. apply Forall_impl with (P := fun p : list A => In p ws).
-      intros p Hp. right; exact Hp. exact IHws.
-      intros. simpl. apply Forall_cons. left ; reflexivity.
-      apply Forall_impl with (P := fun p : list A => In p ws).
-      intros p Hp. right; exact Hp. exact IHws.
+  induction ws as [| x ws IH]; simpl; [reflexivity |].
+  destruct x as [| a x']; simpl; [exact IH |].
+  rewrite IH. reflexivity.
 Qed.

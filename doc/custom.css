@@ -1,0 +1,2295 @@
+/**
+ * Style du site web https://perso.telecom-paristech.fr/amartinez-23/
+ *
+ * Inspired by: https://github.com/vincentdoerig/latex-css
+ */
+@font-face {
+  font-family: 'Latin Modern';
+  font-style: normal;
+  font-weight: normal;
+  font-display: swap;
+  src: url('./fonts/LM-regular.woff2') format('woff2'),
+    url('./fonts/LM-regular.woff') format('woff'),
+    url('./fonts/LM-regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Latin Modern';
+  font-style: italic;
+  font-weight: normal;
+  font-display: swap;
+  src: url('./fonts/LM-italic.woff2') format('woff2'),
+    url('./fonts/LM-italic.woff') format('woff'),
+    url('./fonts/LM-italic.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Latin Modern';
+  font-style: normal;
+  font-weight: bold;
+  font-display: swap;
+  src: url('./fonts/LM-bold.woff2') format('woff2'),
+    url('./fonts/LM-bold.woff') format('woff'),
+    url('./fonts/LM-bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Latin Modern';
+  font-style: italic;
+  font-weight: bold;
+  font-display: swap;
+  src: url('./fonts/LM-bold-italic.woff2') format('woff2'),
+    url('./fonts/LM-bold-italic.woff') format('woff'),
+    url('./fonts/LM-bold-italic.ttf') format('truetype');
+}
+
+
+/* Latin Modern (LaTeX default) font */
+/*
+@font-face {
+	font-family: 'Latin Modern Roman';
+	font-weight: normal;
+	font-style: normal;
+	src: url('./witex/lmroman10-regular.woff') format('woff');
+}
+
+@font-face {
+	font-family: 'Latin Modern Roman';
+	font-weight: bold;
+	font-style: normal;
+	src: url('./witex/lmroman10-bold.woff') format('woff');
+}
+
+@font-face {
+	font-family: 'Latin Modern Roman';
+	font-weight: normal;
+	font-style: italic;
+	src: url('./witex/lmroman10-italic.woff') format('woff');
+}
+
+@font-face {
+	font-family: 'Latin Modern Roman';
+	font-weight: bold;
+	font-style: italic;
+	src: url('./witex/lmroman10-bolditalic.woff') format('woff');
+}
+
+@font-face {
+	font-family: 'Latin Modern Mono';
+	font-weight: normal;
+	font-style: normal;
+	src: url('./witex/lmmono10-regular.woff') format('woff');
+}
+
+@font-face {
+	font-family: 'Latin Modern Mono';
+	font-weight: normal;
+	font-style: italic;
+	src: url('./witex/lmmono10-italic.woff') format('woff');
+}
+*/
+html {
+  font-size: 10pt;
+  scroll-behavior: smooth;
+}
+
+/* Index page */
+
+#indextitle {
+  text-align: center;
+}
+
+address {
+  text-align: center;
+}
+a[href="?C=M;O=A"] {
+  font-size: 0;
+}
+a[href="?C=M;O=A"]::after {
+  content: "Created on";
+  font-size: 16px;
+  text-decoration: underline;
+}
+a[href="?C=M;O=D"] {
+  font-size: 0;
+}
+a[href="?C=M;O=D"]::after {
+  content: "Created on";
+  font-size: 16px;
+  text-decoration: underline;
+}
+/* Make default font-size 1rem and add smooth scrolling to anchors */
+
+body {
+  font-family: 'Latin Modern Roman', Palatino, Georgia, Cambria, 'Times New Roman', Times, serif;
+
+  color: #0b1919;
+  background-color: #fffff8;
+  word-wrap: break-word;
+
+  max-width: 300mm;
+  min-height: 100vh;
+  overflow-x: hidden;
+  margin: 10mm auto;
+  padding: 3rem;
+
+  text-rendering: optimizeLegibility;
+}
+
+/* header section */
+
+/* main title */
+header h1 {
+  text-align: center;
+}
+/* subtitel */
+header h1 + h3 {
+  margin: 0.8em 0;
+  text-align: center;
+}
+/*  authors */
+header h1 + h4,
+header h1 + h3 + h4 {
+  font-size: 1.2rem;
+  font-weight: normal;
+  line-height: 1.625rem;
+  margin: 0.85rem auto;
+  font-variant-caps: small-caps;
+  text-align: center;
+}
+/* adresses&Date&Whatever */
+header h5 {
+  font-size: 1rem;
+  font-weight: 400;
+  margin: 0.85rem auto;
+  text-align: center;
+}
+/* end of header section */
+
+/* abstract heading (first child of main) */
+h3:first-child,
+#abstract {
+  font-size: 1.7rem;
+  text-align: center;
+}
+/* abstract text ... */
+h3:first-child + p,
+#abstract + p {
+  font-weight: 400; 
+  margin: 0.75em 2rem;
+}
+
+/* toc ... */
+#content + ul li {
+  list-style: none;
+}
+
+/* main content */
+main {
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+h1, h2, h3 {
+  font-weight: 400;
+  margin-top: 2rem;
+  margin-bottom: 1.5rem;
+}
+h1 {
+  font-size: 3rem;
+}
+h2 {
+  font-size: 1.75rem;
+}
+h3 {
+  font-size: 1.5rem;
+  font-style: italic;
+}
+
+/* read 'heading for'  */
+h4  {
+  font-weight: 400;
+  font-size: 0.95em;
+  text-align: center;
+  margin: 1em 0 0.75em 0;
+}
+/* table heading & table, code, image capture */
+h4 + table,
+table + h4,
+img + h4,
+pre + h4,
+figure + h4 {
+  margin-top: 0;
+}
+
+hr {
+  display: block;
+  height: 1px;
+  width: 55%;
+  border: 0;
+  border-top: 2px solid #ccc;
+  margin: 1em auto;
+  padding: 0; 
+}
+
+/* Justify and hyphenate all paragraphs */
+p {
+  text-align: justify;
+  hyphens: auto;
+  margin: 0.75em 0;
+}
+/* 'Abstract' paragraph ... */
+#abstract + p {
+  font-weight: 400;
+  margin: 0.75em 3rem;
+}
+
+a:link, a:visited, a:hover {
+  text-decoration-skip-ink: auto;
+  color: inherit;
+}
+
+blockquote {
+  font-size: 0.9em;
+  margin: 0.75em 1.5em;
+  padding: 0.1em 0.5em;
+  border-left: 3px solid #999;
+  background-color: #eee;
+}
+
+/* code sections */
+code, kbd {
+  font-family: 'Latin Modern Mono', Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  font-size: 0.85em;
+}
+pre {
+  margin: 0.75em 0 0.5em 0;
+}
+pre > code > code > div,
+pre > code.code-line > div {
+  font-family: 'Latin Modern Mono', Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  font-size: 0.9rem;
+  background-color:#eee;
+  border-radius: 5px;
+  padding: 0.5em 1em;
+  white-space: pre-wrap;
+}
+kbd {
+  border-radius: 3px;
+  padding: 1px 2px 0;
+  margin: 0 2px;
+  color: #444;
+  border: 1px solid #999;
+  background-color: #eee;
+}
+
+img {
+  margin: 0 auto;
+  max-width: 100%;
+  border-radius: 3px;
+}
+
+figure {
+  margin: 0.75em auto 0.5em auto;
+  text-align: center;
+}
+figcaption {
+  font-size: 0.95em;
+  text-align: center;
+}
+
+table {
+  width: auto;
+  margin: 0.5em auto 0.5em auto;
+  border-collapse: collapse;
+}
+table th, table td {
+  border-left: none;
+  border-right: none;
+  border-top: 1px solid #000;
+  border-bottom: 1px solid #000;
+}
+table th, table td {
+  padding: 0.25em 0.5em;
+}
+
+aside {
+  font-size: 0.9em;
+  width: 33%;
+  padding: 0 0 0 1em;
+  margin: 1em 0 1em 1em;
+  float: right;
+}
+aside > *:first-child {
+  margin-top: 0;
+}
+aside > *:last-child {
+  margin-bottom: 0;
+}
+
+/* Format the LaTeX symbol correctly (a higher up, e lower) */
+span q:nth-child(1) {
+  quotes: none;
+  text-transform: uppercase;
+  font-size: 0.75em;
+  font-style: normal;
+  vertical-align: 0.28em;
+  margin-left: -0.48em;
+  margin-right: -0.15em;
+  line-height: 1ex;
+}
+
+span q:nth-child(2) {
+  quotes: none;
+  text-transform: uppercase;
+  vertical-align: -0.5ex;
+  margin-left: -0.1667em;
+  margin-right: -0.125em;
+  line-height: 1ex;
+}
+
+@media print {
+    a[href]:after {
+      content: none !important;
+    }
+/** Setting margins */       
+@page {
+  size: A4;
+  margin: 17.5mm;
+}
+html, body {
+  height: auto;    /* avoid extra blank end page */
+  min-height: initial !important;
+  margin: 0 !important; 
+  padding: 0 !important;
+  overflow: hidden;
+}
+body {
+  width: 210mm; 
+  float: none;
+  font-family: 'Latin Modern', Georgia, Cambria, 'Times New Roman', Times, serif;
+  line-height: 1.3;
+  color: black;
+  background-color:white;
+}
+main {
+  font-size: 10pt;
+}
+
+h1, h2, h3, h4, h5, h6 { 
+  break-after: avoid; 
+  break-inside: avoid;
+}
+
+/* toc ... */
+#content + ul li > a {
+  text-decoration: none;
+}
+
+a, pre, img, aside, figure, svg, canvas {
+  break-inside: avoid;
+}
+
+p, blockquote {
+   widows: 2;
+   orphans: 2;
+}
+
+pre > code > code > div,
+pre > code.code-line > div {
+  padding: 0.5em 1em;
+  white-space: pre-wrap;
+}
+
+/* Insert Author content */
+/*
+main:after {
+  content: "\ All rights reserved. © 2020 the authors";
+  color: #aaa !important;
+  font-size: 0.8em;
+  padding-top: 1em;
+  page-break-after: auto;
+}
+.print:last-child{
+    page-break-after: auto;
+    margin-bottom: 0px;
+}
+*/
+}  /* end @media print */
+
+
+:root {
+  --stdlib-custom-primary-blue: #260086;
+  --stdlib-custom-primary-blue-2: #040b92;
+  --stdlib-custom-primary-blue-3: #040b9270;
+  --stdlib-custom-primary-blue-4: #718fff;
+  --stdlib-custom-secondary-orange: #ff540a;
+  --stdlib-custom-secondary-orange-2: #ff540a60;
+  --stdlib-custom-secondary-orange-3: #ff540a70;
+  --stdlib-custom-secondary-orange-4: #ffc8b080;
+}
+
+body {
+  font-family: "Instrument Rocq", sans-serif;
+  font-feature-settings: "kern" on, "ss01" on, "ss02" on, "ss07" on, "liga" on;
+  -moz-font-feature-settings: "kern" on, "ss01" on, "ss02" on, "ss07" on, "liga" on;
+  -webkit-font-feature-settings: "kern" on, "ss01" on, "ss02" on, "ss07" on, "liga" on;
+  -ms-font-feature-settings: "kern" on, "ss01" on, "ss02" on, "ss07" on, "liga" on;
+  -o-font-feature-settings: "kern" on, "ss01" on, "ss02" on, "ss07" on, "liga" on;
+  -webkit-font-smoothing: antialiased;
+}
+
+#page {
+  display: block;
+  padding: 0px;
+  margin: 0px;
+  padding-bottom: 10px;
+}
+
+.doc .inlinecode {
+  font-family: 'Source Code Pro', monospace;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "dlig" 1, "COQX" 1, "XV00" 1, "calt" 1;
+  font-size: .9em;
+}
+
+.code,
+code,
+kbd,
+pre,
+samp {
+  font-family: 'Source Code Pro', monospace;
+  -webkit-font-smoothing: antialiased;
+  font-size: 13px;
+  line-height: 1.7em;
+  font-feature-settings: "dlig" 1, "COQX" 1, "XV00" 1, "calt" 1;
+}
+
+
+main a.idref:visited,
+main a.idref:link,
+main a.modref:visited,
+main a.modref:link {
+  color: var(--stdlib-custom-primary-blue);
+}
+
+.dark main a.idref:visited,
+.dark main a.idref:link,
+.dark main a.modref:visited,
+.dark main a.modref:link {
+  color: var(--stdlib-custom-primary-blue-4);
+}
+
+main .keyword {
+  color: var(--stdlib-custom-secondary-orange)
+}
+
+.section {
+  /* background-color: var(--stdlib-custom-secondary-orange-4); */
+  padding: 0.6em 0.6em;
+}
+
+h2.section {
+  background-color: var(--stdlib-custom-secondary-orange-3);
+}
+
+h3.section {
+  background-color: var(--stdlib-custom-secondary-orange-2);
+}
+
+main .doc {
+  /* background-color: var(--stdlib-custom-primary-blue-3); */
+}
+
+.doc .code,
+.doc .inlinecode,
+.doc .inlinecode .id {
+  color: var(--stdlib-custom-primary-blue-2);
+}
+
+.dark .doc .code,
+.dark .doc .inlinecode,
+.dark .doc .inlinecode .id {
+  color: var(--stdlib-custom-primary-blue-4);
+}
+
+.comment {
+  color: var(--stdlib-custom-primary-blue-3);
+}
+
+/*
+.id[title="constructor"] {
+  color: #FF540A;
+  font-weight: bold
+}
+
+.id[title="var"] {
+  color: #3803bc
+}
+
+.id[title="variable"],.id[title="var"],  {
+  color: #3803bc;
+}
+
+.id[title="definition"] {
+  color: #260085;
+  font-weight: bold;
+}
+
+.id[title="abbreviation"] {
+  color: #260085;
+}
+
+.id[title="lemma"] {
+  color: #FF540A;
+  font-weight: bold
+}
+
+.id[title="instance"] {
+  color: #260085;
+}
+
+.id[title="projection"] {
+  color: #260085;
+}
+
+.id[title="method"] {
+  color: #FF540A;
+  font-weight: bold;
+}
+
+.id[title="inductive"] {
+  color: #a13304
+}
+
+.id[title="record"] {
+  color: #FF540A;
+}
+
+.id[title="class"] {
+  color: #a13304;
+  font-weight: bold;
+}
+
+.id[title="keyword"] {
+  color: #FF540A;
+}
+*/
+
+
+.pre,
+.code {
+  color: #000000 !important
+}
+
+.dark .pre,
+.dark .code {
+  color: #f8f8f8 !important
+}
+
+.code,
+.pre {
+  background: linear-gradient(0deg, #fdf6f2, #fff6f3, #fff5f3, #fcf1f0, #faf7f7);
+}
+
+.dark .code,
+.dark pre {
+  background: linear-gradient(177deg, #1d1d27, #151522);
+  color: white;
+}
+
+/** rocq-hi-light **/
+
+.highlight .c {
+  color: #8f5902;
+  font-style: italic
+}
+
+/* Comment */
+.highlight .err {
+  color: #a40000;
+  border: 1px solid #ef2929
+}
+
+/* Error */
+.highlight .g {
+  color: #000000
+}
+
+/* Generic */
+span[class*="keyword"],
+.id[title*="keyword"],
+.id[title="constructor"],
+.highlight .k {
+  color: #FF540A;
+  font-weight: bold
+}
+
+/* Keyword */
+.highlight .l {
+  color: #000000
+}
+
+/* Literal */
+.highlight .n {
+  color: #000000
+}
+
+/* Name */
+span[class*="operator"],
+.id[title*="operator"],
+.highlight .o {
+  color: #a13304;
+  font-weight: bold
+}
+
+/* Operator */
+.highlight .x {
+  color: #000000
+}
+
+/* Other */
+.highlight .p {
+  color: #000000;
+  font-weight: bold
+}
+
+/* Punctuation */
+span[class*="comment"],
+.id[title*="comment"],
+.highlight .ch {
+  color: #8f5902;
+  font-style: italic
+}
+
+/* Comment.Hashbang */
+.highlight .cm {
+  color: #8f5902;
+  font-style: italic
+}
+
+/* Comment.Multiline */
+.highlight .cp {
+  color: #d26e43;
+  font-style: italic
+}
+
+/* Comment.Preproc */
+.highlight .cpf {
+  color: #8f5902;
+  font-style: italic
+}
+
+/* Comment.PreprocFile */
+.highlight .c1 {
+  color: #8f5902;
+  font-style: italic
+}
+
+/* Comment.Single */
+.highlight .cs {
+  color: #8f5902;
+  font-style: italic
+}
+
+/* Comment.Special */
+.highlight .gd {
+  color: #a40000
+}
+
+/* Generic.Deleted */
+.highlight .ge {
+  color: #000000;
+  font-style: italic
+}
+
+/* Generic.Emph */
+.highlight .gr {
+  color: #ef2929
+}
+
+/* Generic.Error */
+.highlight .gh {
+  color: #260085;
+  font-weight: bold
+}
+
+/* Generic.Heading */
+.highlight .gi {
+  color: #00A000
+}
+
+/* Generic.Inserted */
+.highlight .go {
+  color: #000000;
+  font-style: italic
+}
+
+/* Generic.Output */
+.highlight .gp {
+  color: #8f5902
+}
+
+/* Generic.Prompt */
+.highlight .gs {
+  color: #000000;
+  font-weight: bold
+}
+
+/* Generic.Strong */
+.highlight .gu {
+  color: #800080;
+  font-weight: bold
+}
+
+/* Generic.Subheading */
+.highlight .gt {
+  color: #a40000;
+  font-weight: bold
+}
+
+/* Generic.Traceback */
+span[class*="constant"],
+.id[title*="constant"],
+.highlight .kc {
+  color: #FF540A;
+  font-weight: bold
+}
+
+/* Keyword.Constant */
+.highlight .kd {
+  color: #FF540A;
+  font-weight: bold
+}
+
+/* Keyword.Declaration */
+.highlight .kn {
+  color: #FF540A;
+  font-weight: bold
+}
+
+/* Keyword.Namespace */
+.highlight .kp {
+  color: #FF540A;
+  font-weight: bold
+}
+
+/* Keyword.Pseudo */
+.highlight .kr {
+  color: #FF540A;
+  font-weight: bold
+}
+
+/* Keyword.Reserved */
+.highlight .kt {
+  color: #FF540A;
+  font-weight: bold
+}
+
+/* Keyword.Type */
+.highlight .ld {
+  color: #000000
+}
+
+/* Literal.Date */
+span[class*="numeric"],
+.id[title*="numeric"],
+.highlight .m {
+  color: #260085;
+  font-weight: bold
+}
+
+/* Literal.Number */
+.highlight .s {
+  color: #0035ff
+}
+
+/* Literal.String */
+.highlight .na {
+  color: #c4a000
+}
+
+/* Name.Attribute */
+.highlight .nb {
+  color: #FF540A
+}
+
+/* Name.Builtin */
+.highlight .nc {
+  color: #000000
+}
+
+/* Name.Class */
+.highlight .no {
+  color: #FF540A
+}
+
+/* Name.Constant */
+.highlight .nd {
+  color: #0035ff;
+  font-weight: bold
+}
+
+/* Name.Decorator */
+.highlight .ni {
+  color: #ce5c00
+}
+
+/* Name.Entity */
+.highlight .ne {
+  color: #cc0000;
+  font-weight: bold
+}
+
+/* Name.Exception */
+span[class*="function-binding"],
+.id[title*="function-binding"],
+.highlight .nf {
+  color: #0035ff;
+  font-weight: bold
+}
+
+/* Name.Function */
+.highlight .nl {
+  color: #f57900
+}
+
+/* Name.Label */
+.highlight .nn {
+  color: #000000
+}
+
+/* Name.Namespace */
+.highlight .nx {
+  color: #000000
+}
+
+/* Name.Other */
+.highlight .py {
+  color: #000000
+}
+
+/* Name.Property */
+.highlight .nt {
+  color: #FF540A;
+  font-weight: bold
+}
+
+/* Name.Tag */
+span[class*="variable"],
+.id[title*="variable"],
+.id[title="var"],
+.highlight .nv {
+  color: #3803bc
+}
+
+/* Name.Variable */
+.highlight .ow {
+  color: #FF540A;
+  font-weight: bold
+}
+
+/* Operator.Word */
+.highlight .w {
+  color: #f8f8f8;
+  text-decoration: underline
+}
+
+/* Text.Whitespace */
+span[class*="literal"],
+.id[title*="literal"],
+.highlight .mb {
+  color: #260085;
+  font-weight: bold
+}
+
+/* Literal.Number.Bin */
+.highlight .mf {
+  color: #260085;
+  font-weight: bold
+}
+
+/* Literal.Number.Float */
+.highlight .mh {
+  color: #260085;
+  font-weight: bold
+}
+
+/* Literal.Number.Hex */
+.highlight .mi {
+  color: #260085;
+  font-weight: bold
+}
+
+/* Literal.Number.Integer */
+.highlight .mo {
+  color: #260085;
+  font-weight: bold
+}
+
+/* Literal.Number.Oct */
+span[class*="string"],
+.id[title*="string"],
+.highlight .sa {
+  color: #0035ff
+}
+
+/* Literal.String.Affix */
+.highlight .sb {
+  color: #0035ff
+}
+
+/* Literal.String.Backtick */
+.highlight .sc {
+  color: #0035ff
+}
+
+/* Literal.String.Char */
+.highlight .dl {
+  color: #0035ff
+}
+
+/* Literal.String.Delimiter */
+.highlight .sd {
+  color: #8f5902;
+  font-style: italic
+}
+
+/* Literal.String.Doc */
+.highlight .s2 {
+  color: #0035ff
+}
+
+/* Literal.String.Double */
+.highlight .se {
+  color: #0035ff
+}
+
+/* Literal.String.Escape */
+.highlight .sh {
+  color: #0035ff
+}
+
+/* Literal.String.Heredoc */
+.highlight .si {
+  color: #0035ff
+}
+
+/* Literal.String.Interpol */
+.highlight .sx {
+  color: #0035ff
+}
+
+/* Literal.String.Other */
+.highlight .sr {
+  color: #0035ff
+}
+
+/* Literal.String.Regex */
+.highlight .s1 {
+  color: #0035ff
+}
+
+/* Literal.String.Single */
+.highlight .ss {
+  color: #0035ff
+}
+
+/* Literal.String.Symbol */
+span[class*="support"],
+.id[title*="support"],
+.highlight .bp {
+  color: #3465a4
+}
+
+/* Name.Builtin.Pseudo */
+.highlight .fm {
+  color: #000000
+}
+
+/* Name.Function.Magic */
+.highlight .vc {
+  color: #000000
+}
+
+/* Name.Variable.Class */
+.highlight .vg {
+  color: #000000
+}
+
+/* Name.Variable.Global */
+.id[title="instance"],
+.highlight .vi {
+  color: #000000
+}
+
+/* Name.Variable.Instance */
+.highlight .vm {
+  color: #000000
+}
+
+/* Name.Variable.Magic */
+.highlight .il {
+  color: #260085;
+  font-weight: bold
+}
+
+/* Literal.Number.Integer.Long */
+
+
+
+/** rocq-hi-dark **/
+
+.dark .highlight .c {
+  color: #0d62fb;
+  font-style: italic;
+}
+
+/* Comment */
+.dark .highlight .err {
+  color: #ffffff
+}
+
+/* Error */
+.dark .highlight .esc {
+  color: #ffffff
+}
+
+/* Escape */
+.dark .highlight .g {
+  color: #ffffff
+}
+
+/* Generic */
+.dark span[class*="keyword"],
+.dark .id[title*="keyword"],
+.dark .id[title="constructor"],
+.dark .highlight .k {
+  color: #FF540A;
+  font-weight: bold
+}
+
+/* Keyword */
+.dark .highlight .l {
+  color: #ffffff
+}
+
+/* Literal */
+.dark .highlight .n {
+  color: #ffffff
+}
+
+/* Name */
+span[class*="operator"],
+.dark .id[title*="operator"],
+.dark .highlight .o {
+  color: #0055ff
+}
+
+/* Operator */
+.dark .highlight .x {
+  color: #ffffff
+}
+
+/* Other */
+.dark .highlight .p {
+  color: #ffffff
+}
+
+/* Punctuation */
+.dark span[class*="comment"],
+.dark .id[title*="comment"],
+.dark .highlight .ch {
+  color: #0d62fb;
+  font-style: italic;
+}
+
+/* Comment.Hashbang */
+.dark .highlight .cm {
+  color: #0d62fb;
+  font-style: italic;
+}
+
+/* Comment.Multiline */
+.dark .highlight .cp {
+  color: #4b84eb;
+  font-weight: bold;
+  font-style: italic;
+}
+
+/* Comment.Preproc */
+.dark .highlight .cpf {
+  color: #0d62fb;
+  font-style: italic;
+}
+
+/* Comment.PreprocFile */
+.dark .highlight .c1 {
+  color: #0d62fb;
+  font-style: italic;
+}
+
+/* Comment.Single */
+.dark .highlight .cs {
+  color: #0d62fb;
+  font-style: italic;
+}
+
+/* Comment.Special */
+.dark .highlight .gd {
+  color: #ffffff
+}
+
+/* Generic.Deleted */
+.dark .highlight .ge {
+  color: #ffffff
+}
+
+/* Generic.Emph */
+.dark .highlight .gr {
+  color: #ffffff
+}
+
+/* Generic.Error */
+.dark .highlight .gh {
+  color: #ffffff;
+  font-weight: bold
+}
+
+/* Generic.Heading */
+.dark .highlight .gi {
+  color: #ffffff
+}
+
+/* Generic.Inserted */
+.dark .highlight .go {
+  color: #444444;
+}
+
+/* Generic.Output */
+.dark .highlight .gp {
+  color: #ffffff
+}
+
+/* Generic.Prompt */
+.dark .highlight .gs {
+  color: #ffffff
+}
+
+/* Generic.Strong */
+.dark .highlight .gu {
+  color: #ffffff;
+  font-weight: bold
+}
+
+/* Generic.Subheading */
+.dark .highlight .gt {
+  color: #ffffff
+}
+
+/* Generic.Traceback */
+.dark span[class*="constant"],
+.dark .id[title*="constant"],
+.dark .highlight .kc {
+  color: #FF540A;
+  font-weight: bold
+}
+
+/* Keyword.Constant */
+.dark .highlight .kd {
+  color: #FF540A;
+  font-weight: bold
+}
+
+/* Keyword.Declaration */
+.dark .highlight .kn {
+  color: #FF540A;
+  font-weight: bold
+}
+
+/* Keyword.Namespace */
+.dark .highlight .kp {
+  color: #FF540A
+}
+
+/* Keyword.Pseudo */
+.dark .highlight .kr {
+  color: #FF540A;
+  font-weight: bold
+}
+
+/* Keyword.Reserved */
+.dark .highlight .kt {
+  color: #cdcaa9;
+  font-weight: bold
+}
+
+/* Keyword.Type */
+.dark .highlight .ld {
+  color: #ffffff
+}
+
+/* Literal.Date */
+.dark span[class*="numeric"],
+.dark .id[title*="numeric"],
+.dark .highlight .m {
+  color: #0086f7;
+  font-weight: bold
+}
+
+/* Literal.Number */
+.dark .highlight .s {
+  color: #0086d2
+}
+
+/* Literal.String */
+.dark .highlight .na {
+  color: #ff0086;
+  font-weight: bold
+}
+
+/* Name.Attribute */
+.dark .highlight .nb {
+  color: #ffffff
+}
+
+/* Name.Builtin */
+.dark .highlight .nc {
+  color: #ffffff
+}
+
+/* Name.Class */
+.dark .highlight .no {
+  color: #FF540A
+}
+
+/* Name.Constant */
+.dark .highlight .nd {
+  color: #ffffff
+}
+
+/* Name.Decorator */
+.dark .highlight .ni {
+  color: #ffffff
+}
+
+/* Name.Entity */
+.dark .highlight .ne {
+  color: #ffffff
+}
+
+/* Name.Exception */
+.dark span[class*="function-binding"],
+.dark .id[title*="function-binding"],
+.dark .highlight .nf {
+  color: #044feb;
+  font-weight: bold
+}
+
+/* Name.Function */
+.dark .highlight .nl {
+  color: #ffffff
+}
+
+/* Name.Label */
+.dark .highlight .nn {
+  color: #ffffff
+}
+
+/* Name.Namespace */
+.dark .highlight .nx {
+  color: #ffffff
+}
+
+/* Name.Other */
+.dark .highlight .py {
+  color: #ffffff
+}
+
+/* Name.Property */
+.dark .highlight .nt {
+  color: #FF540A;
+  font-weight: bold
+}
+
+/* Name.Tag */
+.dark span[class*="variable"],
+.dark .id[title*="variable"],
+.dark .id[title="var"],
+.dark .highlight .nv {
+  color: #FF540A
+}
+
+/* Name.Variable */
+.dark .highlight .ow {
+  color: #ffffff
+}
+
+/* Operator.Word */
+.dark .highlight .w {
+  color: #888888
+}
+
+/* Text.Whitespace */
+.dark span[class*="literal"],
+.dark .id[title*="literal"],
+.dark .highlight .mb {
+  color: #0086f7;
+  font-weight: bold
+}
+
+/* Literal.Number.Bin */
+.dark .highlight .mf {
+  color: #0086f7;
+  font-weight: bold
+}
+
+/* Literal.Number.Float */
+.dark .highlight .mh {
+  color: #0086f7;
+  font-weight: bold
+}
+
+/* Literal.Number.Hex */
+.dark .highlight .mi {
+  color: #0086f7;
+  font-weight: bold
+}
+
+/* Literal.Number.Integer */
+.dark .highlight .mo {
+  color: #0086f7;
+  font-weight: bold
+}
+
+/* Literal.Number.Oct */
+.dark span[class*="string"],
+.dark .id[title*="string"],
+.dark .highlight .sa {
+  color: #0086d2
+}
+
+/* Literal.String.Affix */
+.dark .highlight .sb {
+  color: #0086d2
+}
+
+/* Literal.String.Backtick */
+.dark .highlight .sc {
+  color: #0086d2
+}
+
+/* Literal.String.Char */
+.dark .highlight .dl {
+  color: #0086d2
+}
+
+/* Literal.String.Delimiter */
+.dark .highlight .sd {
+  color: #0086d2
+}
+
+/* Literal.String.Doc */
+.dark .highlight .s2 {
+  color: #0086d2
+}
+
+/* Literal.String.Double */
+.dark .highlight .se {
+  color: #0086d2
+}
+
+/* Literal.String.Escape */
+.dark .highlight .sh {
+  color: #0086d2
+}
+
+/* Literal.String.Heredoc */
+.dark .highlight .si {
+  color: #0086d2
+}
+
+/* Literal.String.Interpol */
+.dark .highlight .sx {
+  color: #0086d2
+}
+
+/* Literal.String.Other */
+.dark .highlight .sr {
+  color: #0086d2
+}
+
+/* Literal.String.Regex */
+.dark .highlight .s1 {
+  color: #0086d2
+}
+
+/* Literal.String.Single */
+.dark .highlight .ss {
+  color: #0086d2
+}
+
+/* Literal.String.Symbol */
+.dark span[class*="support"],
+.dark .id[title*="support"],
+.dark .highlight .bp {
+  color: #ffffff
+}
+
+/* Name.Builtin.Pseudo */
+.dark .highlight .fm {
+  color: #ff0086;
+  font-weight: bold
+}
+
+/* Name.Function.Magic */
+.dark .highlight .vc {
+  color: #FF540A
+}
+
+/* Name.Variable.Class */
+.dark .highlight .vg {
+  color: #FF540A
+}
+
+/* Name.Variable.Global */
+.dark .id[title="instance"],
+.dark .highlight .vi {
+  color: #FF540A
+}
+
+/* Name.Variable.Instance */
+.dark .highlight .vm {
+  color: #FF540A
+}
+
+/* Name.Variable.Magic */
+.dark .highlight .il {
+  color: #0086f7;
+  font-weight: bold
+}
+
+/* Literal.Number.Integer.Long */
+
+
+
+
+
+
+
+
+
+.inlinecode .id {
+  color: rgb(0%, 0%, 0%);
+}
+
+#toc h2 {
+  padding: 10px;
+  background-color: rgb(60%, 60%, 100%);
+}
+
+
+
+/*----------node styles----------*/
+.nodeTitle {
+  color: #9a0000;
+  font-size: 100%;
+  margin: 0;
+}
+
+.nodeTitle a {
+  color: #660403;
+  text-decoration: none;
+}
+
+.nodeTitle a:hover {
+  color: #d00000;
+  text-decoration: none;
+}
+
+.node {
+  margin: 0 0 20px;
+}
+
+.content p {
+  margin: 10px 0;
+}
+
+.submitted {
+  color: #a3a3a3;
+  font-size: 70%;
+}
+
+.nodeLinks {
+  font-size: 95%;
+  margin: 0;
+  padding: 0;
+}
+
+.taxonomy {
+  font-size: 80%;
+  padding: 0 0 5px 16px;
+}
+
+/*----------comment styles----------*/
+.commentTitle {
+  Border-bottom: 1px solid #ddd;
+  color: #9a0000;
+  font-size: 130%;
+  margin: 20px 0 0;
+}
+
+.commentTitle a {
+  color: #660403;
+  text-decoration: none;
+}
+
+.commentTitle a:hover {
+  color: #d00000;
+  text-decoration: none;
+}
+
+.commentLinks {
+  background: #f7f7f7;
+  border: 1px solid #e1e1e1;
+  color: #444;
+  font-size: 95%;
+  margin: 20px 0 30px;
+  padding: 4px 0 4px 4px;
+}
+
+
+/*----------icons for links----------*/
+.comment_comments a {
+  padding-bottom: 5px;
+  padding-left: 20px;
+}
+
+.node_read_more a {
+  padding-bottom: 5px;
+  padding-left: 20px;
+}
+
+.comment_add a,
+.comment_reply a {
+  padding-bottom: 5px;
+  padding-left: 20px;
+}
+
+.comment_delete a {
+  padding-bottom: 5px;
+  padding-left: 20px;
+}
+
+.comment_edit a {
+  padding-bottom: 5px;
+  padding-left: 20px;
+}
+
+/*----------TinyMCE editor----------*/
+body.mceContentBody {
+  background: #fff;
+  color: #000;
+  font-size: 12px;
+}
+
+body.mceContentBody a:link {
+  color: #ff0000;
+}
+
+/*----------table styles----------*/
+table {
+  margin: 1em 0;
+  width: 100%;
+}
+
+thead th {
+  border-bottom: 2px solid #AAA;
+  color: #494949;
+  font-weight: bold;
+}
+
+td,
+th {
+  padding: .3em 0 .5em;
+}
+
+tr.even,
+tr.odd,
+tbody th {
+  border: solid #D5D6D7;
+  border-width: 1px 0;
+}
+
+tr.even {
+  background: #fff;
+}
+
+td.region,
+td.module,
+td.container {
+  background: #D5D6D7;
+  border-bottom: 1px solid #AAA;
+  border-top: 1.5em solid #fff;
+  color: #455067;
+  font-weight: bold;
+}
+
+tr:first-child td.region,
+tr:first-child td.module,
+tr:first-child td.container {
+  border-top-width: 0;
+}
+
+td.menu-disabled,
+td.menu-disabled a {
+  background-color: #D5C2C2;
+  color: #000;
+}
+
+/*----------other styles----------*/
+
+.thumbnail,
+.preview {
+  border: 1px solid #ccc;
+}
+
+.lstlisting {
+  display: block;
+  font-family: monospace;
+  white-space: pre;
+  margin: 1em 0;
+}
+
+/*----------download table------------*/
+
+table.downloadtable {
+  width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+table.downloadtable td.downloadheader {
+  padding: 2px 1em;
+  font-weight: bold;
+  font-size: 120%;
+  color: white;
+  /*background-color: #660403; */
+  border: solid 2px white;
+  border-left: none;
+}
+
+table.downloadtable td.downloadcategory {
+  padding: 2px 1em;
+  background-color: #dfbfbe;
+  text-indent: 0;
+}
+
+table.downloadtable td.downloadsize {
+  text-indent: 0;
+  white-space: nowrap;
+  height: 52px;
+}
+
+table.downloadtable td {
+  padding: 2px 1em;
+  background-color: #dfbfbe;
+  border-right: solid white 2px;
+}
+
+
+table.downloadtable td.downloadtopline {
+  border-top: solid white 2px;
+}
+
+table.downloadtable td.downloadtoprightline {
+  border-top: solid 2px white;
+  border-right: solid 2px white;
+}
+
+table.downloadtable td.downloadbottomline {
+  border-bottom: solid 2px white;
+  border-right: solid 2px white;
+}
+
+table.downloadtable td.downloadbottomrightline {
+  border-bottom: solid 2px white;
+  border-right: solid 2px white;
+}
+
+table.downloadtable td.downloadrightline {
+  border-right: solid 2px white;
+}
+
+table.downloadtable td.downloadback {
+  background-color: #efe4e4;
+}
+
+table.downloadtable td.downloadbottomback {
+  border-bottom: solid 2px white;
+  background-color: #efe4e4;
+}
+
+
+
+/*********** Framework ***********/
+.framework {
+  display: block;
+  position: relative;
+  border: solid 1px #660033;
+  margin: 8ex 1em;
+  /* 8ex 8ex 1em 1em; */
+  padding: 0;
+}
+
+.frameworkcontent {
+  position: relative;
+  left: 0px;
+
+
+  margin: 0;
+  padding: .5ex 2em;
+
+  text-indent: 2em;
+  text-align: justify;
+}
+
+
+.frameworklabel {
+  display: inline;
+  position: relative;
+  top: -1.3ex;
+
+  margin-left: 2ex;
+  padding-top: .4ex;
+  padding-bottom: .4ex;
+  padding-right: 1ex;
+  padding-left: 1ex;
+
+  border: none;
+  background: white;
+  color: black;
+
+  font-weight: bold;
+  font-size: 115%;
+}
+
+.frameworklinks {
+  display: block;
+  position: relative;
+  top: 1.4ex;
+
+  margin-right: 2ex;
+
+  text-align: right;
+  font-size: 100%
+}
+
+.frameworklinks ul {
+  display: inline;
+  padding: 0px 1ex;
+
+  border: none;
+  background: white;
+}
+
+
+.frameworklinks li {
+  display: inline;
+  padding: 1ex 0px;
+}
+
+.frameworklinks li a {
+  border: medium none;
+
+  margin: 0px 1ex;
+  padding-left: 2px;
+  padding-right: 3px;
+
+  font-weight: normal;
+  text-decoration: none;
+
+  color: #660003;
+}
+
+.frameworklinks li a:hover {
+  color: red;
+
+  border: none;
+}
+
+/* General flat lists */
+.flatlist li {
+  display: inline
+}
+
+/* For sections in bycat.html */
+.bycatsection dt {
+  text-indent: 3em
+}
+
+.bycatsection dt a {
+  font-weight: bold;
+  color: #444;
+}
+
+/* footnote is used in the new contribution form */
+.footnote {
+  text-indent: 0pt;
+  font-size: 80%;
+  color: silver;
+  text-align: justify
+}
+
+/****************** CoqIDE Screenshots *****************/
+
+
+.SCpager {
+  position: relative;
+  top: 5px;
+  width: 630px;
+  padding: 4px;
+}
+
+.SCpagercontent {
+  width: 390px;
+  position: relative;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.SCthumb {
+  height: 45px;
+  margin-left: 2px;
+  margin-right: 2px;
+}
+
+.SCthumbselected {
+  height: 55px;
+  margin-left: 2px;
+  margin-right: 2px;
+}
+
+.SCcontent {
+  position: relative;
+  top: 5px;
+  width: 638px;
+  background-color: #dfbfbe;
+}
+
+.SCscreenshot {
+  position: relative;
+  height: 400px;
+  width: auto;
+  margin: 15px auto 15px 19px;
+}
+
+
+
+
+
+
+
+/* Contents */
+.stdlib p{
+  color: black
+}
+.dark .stdlib p{
+  color: white
+}
+.stdlib a {
+  color: var(--stdlib-custom-secondary-orange)
+}
+
+.dark main h1 {
+  color: var(--stdlib-custom-secondary-orange);
+}
+
+main dt {
+  margin: 10px;
+}
+
+main dd {
+  margin: 20px 20px 20px 60px;
+}
+
+main dd a {
+  color: var(--stdlib-custom-secondary-orange);
+}
+
+main dd a:hover {
+  color: var(--stdlib-custom-primary-blue);
+}
+
+.dark main dd a:hover {
+  color: white;
+}
+
+main dd a {
+  text-decoration: none !important;
+}
+
+main dd a:after {
+  content: ' - ';
+  color: initial;
+
+}
+
+main dd a:last-child:after {
+  content: '';
+}
+
+
+main a.idref:visited {
+  color: #416DFF;
+  text-decoration: none;
+}
+
+main a.idref:link {
+  /* color : #416DFF; */
+  text-decoration: none;
+}
+
+main a.idref:hover {
+  text-decoration: none;
+}
+
+main a.idref:active {
+  text-decoration: none;
+}
+
+main a.modref:visited {
+  color: #416DFF;
+  text-decoration: none;
+}
+
+main a.modref:link {
+  color: #416DFF;
+  text-decoration: none;
+}
+
+main a.modref:hover {
+  text-decoration: none;
+}
+
+main a.modref:active {
+  text-decoration: none;
+}
+
+main .keyword {
+  color: #cf1d1d
+}
+
+.section {
+  padding-top: 13px;
+  padding-bottom: 13px;
+  padding-left: 3px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  font-size: 165%;
+}
+
+h2.section {
+  background-color: rgb(80%, 80%, 100%);
+  padding-left: 3px;
+  padding-top: 12px;
+  padding-bottom: 10px;
+  font-size: 130%
+}
+
+h3.section {
+  background-color: rgb(90%, 90%, 100%);
+  padding-left: 3px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+  font-size: 115%
+}
+
+h4.section {
+  background-color: white;
+  padding-left: 0px;
+  padding-top: 0px;
+  padding-bottom: 0px;
+  font-size: 100%;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+main .doc {
+  margin: 0px;
+  line-height: 125%;
+  max-width: 40em;
+  color: black;
+}
+
+.dark main .doc {
+  color: white;
+}
+
+.inlinecode {
+  display: inline;
+  /*    font-size: 125%; */
+  color: #666666;
+}
+
+.doc .inlinecode {
+  display: inline;
+  font-size: 100%;
+}
+
+.doc .inlinecode .id {}
+
+.inlinecodenm {
+  display: inline;
+  color: #444444;
+}
+
+.doc .code {
+  display: inline;
+}
+
+.comment {
+  display: inline;
+}
+
+.code {
+  display: block;
+  font-size: 100%;
+  padding: 0 20px;
+  border-radius: 10px;
+  margin: 10px 0 30px;
+}
+
+table.infrule {
+  border: 0px;
+  margin-left: 50px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+td.infrule {
+  text-align: center;
+  padding: 0px;
+  line-height: 100%;
+}
+
+tr.infrulemiddle hr {
+  margin: 1px 0 1px 0;
+}
+
+.infrulenamecol {
+  color: rgb(60%, 60%, 60%);
+  font-size: 80%;
+  padding-left: 1em;
+  padding-bottom: 0.1em
+}
+
+.inlinecode .id {
+  color: rgb(0%, 0%, 0%);
+}
+
+
+/* Index */
+
+#index {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+#index #frontispiece {
+  margin: 1em auto;
+  padding: 1em;
+  width: 60%;
+}
+
+.booktitle {
+  font-size: 140%
+}
+
+.authors {
+  font-size: 90%;
+  line-height: 115%;
+}
+
+.moreauthors {
+  font-size: 60%
+}
+
+#index #entrance {
+  text-align: center;
+}
+
+#index #entrance .spacer {
+  margin: 0 30px 0 30px;
+}
+
+#index #footer {
+  position: absolute;
+  bottom: 0;
+}
+
+.paragraph {
+  height: 0.75em;
+}
+
+ul.doclist {
+  margin-top: 0em;
+  margin-bottom: 0em;
+}
+
+
+
+
+/* Node */
+
+
+
+.node-unpublished {
+  background-color: #fff4f4;
+}
+
+.preview .node {
+  background-color: #ffffea;
+}
+
+#node-admin-filter ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+#node-admin-buttons {
+  float: left;
+  /* LTR */
+  margin-left: 0.5em;
+  /* LTR */
+  clear: right;
+  /* LTR */
+}
+
+td.revision-current {
+  background: #ffc;
+}
+
+.node-form .form-text {
+  display: block;
+  width: 95%;
+}
+
+.node-form .container-inline .form-text {
+  display: inline;
+  width: auto;
+}
+
+.node-form .standard {
+  clear: both;
+}
+
+.node-form textarea {
+  display: block;
+  width: 95%;
+}
+
+.node-form .attachments fieldset {
+  float: none;
+  display: block;
+}
+
+.terms-inline {
+  display: inline;
+}
+
+
+.stdlib tt {
+  font-weight: bold
+}
+
+.clear-block:after {
+  content: ".";
+  display: block;
+  height: 0;
+  clear: both;
+  visibility: hidden;
+}
+
+.clear-block {
+  display: inline-block;
+}
+
+.prose [id] {
+  scroll-margin-top: 90px;
+}
+
+.prose [name] {
+  scroll-margin-top: 90px;
+}
+
+/* Hides from IE-mac \*/
+* html .clear-block {
+  height: 1%;
+}
+
+.clear-block {
+  display: block;
+}
+
+/* End hide from IE-mac */
+
+/* ───────── Inline code in text (.inlinecode) ───────── */
+.inlinecode {
+  font-family: "Fira Code", "JetBrains Mono", Consolas, "DejaVu Sans Mono", monospace;
+  font-size: 0.92em;
+  line-height: inherit;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #fbf3f1;
+  white-space: normal;
+}
+
+/* ───────── Tokens: same colours for blocks AND inline ───────── */
+div.code .id,
+.inlinecode .id            { color: #3803bc; }
+
+div.code .id[title="keyword"],
+.inlinecode .id[title="keyword"] { color: #ff540a; font-weight: bold; }
+
+div.code .id[title="tactic"],
+.inlinecode .id[title="tactic"]  { color: #c2410c; font-weight: 600; }
+
+div.code .id[title="definition"],
+div.code .id[title="lemma"],
+div.code .id[title="inductive"],
+div.code .id[title="section"],
+div.code .id[title="module"],
+.inlinecode .id[title="definition"],
+.inlinecode .id[title="lemma"],
+.inlinecode .id[title="inductive"] { color: #3803bc; font-weight: 600; }
+
+div.code .id[title="constructor"],
+.inlinecode .id[title="constructor"] { color: #0b7285; }
+
+div.code .id[title="var"],
+div.code .id[title="variable"],
+div.code .id[title="binder"],
+.inlinecode .id[title="var"],
+.inlinecode .id[title="variable"],
+.inlinecode .id[title="binder"] { font-style: italic; }
+
+div.code .id[title="library"],
+div.code .id[title="abbreviation"],
+.inlinecode .id[title="library"],
+.inlinecode .id[title="abbreviation"] { color: #008000; }
+
+div.code .id[title="notation"],
+.inlinecode .id[title="notation"] { color: #777; }
+
+/* Links keep the token colour */
+div.code a.idref, div.code a.idref:visited,
+.inlinecode a.idref, .inlinecode a.idref:visited {
+  color: inherit;
+  text-decoration: none;
+}
+div.code a.idref:hover,
+.inlinecode a.idref:hover { text-decoration: underline; }

@@ -1,4 +1,6 @@
--R theories MarkedRegex
+-R theories Regex
+--rocq-package rocq-marked-regexp
 theories/Util.v
 theories/Reg.v
 theories/RegAccept.v
+theories/Extraction.v

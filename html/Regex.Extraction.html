@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link href="coqdoc.css" rel="stylesheet" type="text/css">
+<link href="custom.css" rel="stylesheet" type="text/css">
+<title>A Play on Regular Expressions</title>
+</head>
+<body>
+<div id="page">
+<div id="header">
+  <nav class="topnav">
+    <a href="toc.html">Table of contents</a>
+    <a href="index.html">Index</a>
+  </nav>
+</div>
+<div id="main">
+<h1 class="libtitle">Library Regex.Extraction</h1>
+
+<div class="code">
+</div>
+
+<div class="doc">
+<a id="lab14"></a><h1 class="section">Extraction code</h1>
+
+    Converts the Rocq function <span class="inlinecode"><a class="idref" href="Regex.RegAccept.html#acceptb"><span class="id" title="definition">acceptb</span></a></span> in OCaml.
+    This process is commonly referred to as "_extraction_". 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Stdlib</span> <span class="id" title="keyword">Require</span> <span class="id" title="library">Extraction</span>.<br/>
+<span class="id" title="keyword">Extraction</span> <span class="id" title="var">Language</span> <span class="id" title="var">OCaml</span>.<br/>
+
+<br/>
+<span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Regex.RegAccept.html#"><span class="id" title="library">RegAccept</span></a>.<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+The extracted files are <a href="../extraction/extracted.ml">extracted.ml</a> and <a href="../extraction/extracted.mli">extracted.mli</a>. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Set</span> <span class="id" title="keyword">Extraction</span> <span class="id" title="var">Output</span> <span class="id" title="var">Directory</span> "extraction".<br/>
+<span class="id" title="keyword">Extraction</span> "extracted.ml" <span class="id" title="var">acceptb</span>.<br/>
+</div>
+</div>
+</div>
+</body>
+</html>

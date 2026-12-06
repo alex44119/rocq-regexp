@@ -5,12 +5,12 @@
 
 (** This first file presents the syntax and the semantics 
 we will be using in this project.
-It defines what is a *Regular Expression* (or *regexp* for 
-short), and what it means for a word to be *accepted* by a 
+It defines what is a _Regular Expression_ (or _regexp_ for 
+short), and what it means for a word to be _accepted_ by a 
 regexp. *)
 
 From Stdlib Require Import List Lia Program.Equality.
-From MarkedRegex Require Import Util.
+From Regex Require Import Util.
 Import ListNotations.
 
 (** ** Syntax *)
@@ -76,12 +76,8 @@ Inductive language_of_ind {A} : Reg -> list A -> Prop :=
 (** Saying that the two propositions above are equivalent is
 not sufficient, we also need to formally prove it. For this, 
 we first need some lemmas: 
-- [language_of_fix_to_ind] is the easy direction. By an induction
-on [r], we show that [language_of r _] implies [language_of_ind r _]
-by showing that every case of the inductive holds for [language_of r _]
-- [language_of_ind_to_fix] is the reciprocal. This is more complicated
-since we want to show that the inductive proposition does not 
-accept more words than the recursive [language_of] do. *)
+- [language_of_fix_to_ind] is the easy direction. By an induction on [r], we show that [language_of r] implies [language_of_ind r] by showing that every case of the inductive holds for [language_of r]
+- [language_of_ind_to_fix] is the reciprocal. This is more complicated since we want to show that the inductive proposition does not accept more words than the recursive [language_of] do. *)
 
 Proposition language_of_fix_to_ind {A} :  
   forall (r : Reg) (w : list A),

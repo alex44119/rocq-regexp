@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link href="coqdoc.css" rel="stylesheet" type="text/css">
+<link href="custom.css" rel="stylesheet" type="text/css">
+<title>A Play on Regular Expressions</title>
+</head>
+<body>
+<div id="page">
+<div id="header">
+  <nav class="topnav">
+    <a href="toc.html">Table of contents</a>
+    <a href="index.html">Index</a>
+  </nav>
+</div>
+<div id="main">
+<h1 class="libtitle">Library Regex.Util</h1>
+
+<div class="code">
+</div>
+
+<div class="doc">
+<a id="lab1"></a><h1 class="section">Utilities for proofs and tactics</h1>
+
+    This file contains helper tactics and common utilities used across
+    the Rocq Marked Regex development. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Stdlib</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <span class="id" title="library">List</span> <span class="id" title="library">Arith</span> <span class="id" title="library">Lia</span>.<br/>
+<span class="id" title="keyword">Import</span> <span class="id" title="module">ListNotations</span>.<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+<a id="lab2"></a><h2 class="section">Defining a new tactic for strong inductions</h2>
+
+<div class="paragraph"> </div>
+
+ This new tactic <span class="inlinecode"><span class="id" title="var">strong_induction</span></span> is very
+useful to prove properties on lists or integers
+that cannot be proved with simple induction. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Theorem</span> <a id="strong_induction_nat" class="idref" href="#strong_induction_nat"><span class="id" title="lemma">strong_induction_nat</span></a> :<br/>
+&nbsp;&nbsp;<span class="id" title="keyword">∀</span> <a id="P:1" class="idref" href="#P:1"><span class="id" title="binder">P</span></a> : <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#nat"><span class="id" title="inductive">nat</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">→</span></a> <span class="id" title="keyword">Prop</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">(</span></a><span class="id" title="keyword">∀</span> <a id="n:2" class="idref" href="#n:2"><span class="id" title="binder">n</span></a>, <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">(</span></a><span class="id" title="keyword">∀</span> <a id="k:3" class="idref" href="#k:3"><span class="id" title="binder">k</span></a>, <a class="idref" href="Regex.Util.html#k:3"><span class="id" title="variable">k</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Peano.html#::nat_scope:x_'&lt;'_x"><span class="id" title="notation">&lt;</span></a> <a class="idref" href="Regex.Util.html#n:2"><span class="id" title="variable">n</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">→</span></a> <a class="idref" href="Regex.Util.html#P:1"><span class="id" title="variable">P</span></a> <a class="idref" href="Regex.Util.html#k:3"><span class="id" title="variable">k</span></a><a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">)</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">→</span></a> <a class="idref" href="Regex.Util.html#P:1"><span class="id" title="variable">P</span></a> <a class="idref" href="Regex.Util.html#n:2"><span class="id" title="variable">n</span></a><a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">)</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">→</span></a><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="keyword">∀</span> <a id="n:4" class="idref" href="#n:4"><span class="id" title="binder">n</span></a>, <a class="idref" href="Regex.Util.html#P:1"><span class="id" title="variable">P</span></a> <a class="idref" href="Regex.Util.html#n:4"><span class="id" title="variable">n</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">intros</span> <span class="id" title="var">P</span>. <span class="id" title="tactic">intros</span> <span class="id" title="var">H</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">assert</span> (<span class="id" title="keyword">∀</span> <a id="n:5" class="idref" href="#n:5"><span class="id" title="binder"><span id="n:7" class="id">n</span></span></a>, (<span class="id" title="keyword">∀</span> <a id="k:6" class="idref" href="#k:6"><span class="id" title="binder"><span id="k:8" class="id">k</span></span></a>, <a class="idref" href="Regex.Util.html#k:6"><span class="id" title="variable">k</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Peano.html#::nat_scope:x_'&lt;'_x"><span class="id" title="notation">&lt;</span></a> <a class="idref" href="Regex.Util.html#n:5"><span class="id" title="variable">n</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">→</span></a> <span class="id" title="var">P</span> <a class="idref" href="Regex.Util.html#k:6"><span class="id" title="variable">k</span></a>)).<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intros</span> <span class="id" title="var">n</span>. <span class="id" title="tactic">induction</span> <span class="id" title="var">n</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;+ <span class="id" title="tactic">intros</span>. <span class="id" title="tactic">inversion</span> <span class="id" title="var">H0</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;+ <span class="id" title="tactic">intros</span>. <span class="id" title="tactic">case</span> (<span class="id" title="var">k</span> <span class="id" title="notation">&lt;?</span> <span class="id" title="var">n</span>) <span class="id" title="var">eqn</span>:<span class="id" title="var">H1</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;× <span class="id" title="tactic">apply</span> <span class="id" title="lemma">Nat.ltb_lt</span> <span class="id" title="tactic">in</span> <span class="id" title="var">H1</span>. <span class="id" title="tactic">apply</span> <span class="id" title="var">IHn</span>. <span class="id" title="tactic">assumption</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;× <span class="id" title="tactic">apply</span> <span class="id" title="var">H</span> <span class="id" title="tactic">in</span> <span class="id" title="var">IHn</span>. <span class="id" title="tactic">apply</span> <span class="id" title="lemma">Nat.ltb_ge</span> <span class="id" title="tactic">in</span> <span class="id" title="var">H1</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">assert</span> (<span class="id" title="var">k</span><a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#6cd0f7b28b6092304087c7049437bb1a"><span class="id" title="notation">=</span></a><span class="id" title="var">n</span>).<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">apply</span> <span class="id" title="lemma">Nat.le_antisymm</span>. <span class="id" title="tactic">apply</span> <span class="id" title="lemma">Nat.lt_succ_r</span>. <span class="id" title="tactic">assumption</span>. <span class="id" title="tactic">assumption</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">rewrite</span> <span class="id" title="var">H2</span>. <span class="id" title="tactic">assumption</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intros</span> <span class="id" title="var">n</span>. <span class="id" title="tactic">apply</span> (<span class="id" title="var">H</span> <span class="id" title="var">n</span>) <span class="id" title="tactic">in</span> <span class="id" title="var">H0</span>. <span class="id" title="tactic">assumption</span>.<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" title="keyword">Theorem</span> <a id="strong_induction_list" class="idref" href="#strong_induction_list"><span class="id" title="lemma">strong_induction_list</span></a> :<br/>
+&nbsp;&nbsp;<span class="id" title="keyword">∀</span> (<a id="A:9" class="idref" href="#A:9"><span class="id" title="binder">A</span></a> : <span class="id" title="keyword">Type</span>) (<a id="P:10" class="idref" href="#P:10"><span class="id" title="binder">P</span></a> : <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#list"><span class="id" title="inductive">list</span></a> <a class="idref" href="Regex.Util.html#A:9"><span class="id" title="variable">A</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">→</span></a> <span class="id" title="keyword">Prop</span>),<br/>
+&nbsp;&nbsp;<a class="idref" href="Regex.Util.html#P:10"><span class="id" title="variable">P</span></a> <span class="id" title="notation">[]</span> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">→</span></a> <br/>
+&nbsp;&nbsp;<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">(</span></a><span class="id" title="keyword">∀</span> <a id="l:11" class="idref" href="#l:11"><span class="id" title="binder">l</span></a>, <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">(</span></a><span class="id" title="keyword">∀</span> <a id="l':12" class="idref" href="#l':12"><span class="id" title="binder">l'</span></a>, <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#length"><span class="id" title="definition">length</span></a> <a class="idref" href="Regex.Util.html#l':12"><span class="id" title="variable">l'</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Peano.html#::nat_scope:x_'&lt;'_x"><span class="id" title="notation">&lt;</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#length"><span class="id" title="definition">length</span></a> <a class="idref" href="Regex.Util.html#l:11"><span class="id" title="variable">l</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">→</span></a> <a class="idref" href="Regex.Util.html#P:10"><span class="id" title="variable">P</span></a> <a class="idref" href="Regex.Util.html#l':12"><span class="id" title="variable">l'</span></a><a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">)</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">→</span></a> <a class="idref" href="Regex.Util.html#P:10"><span class="id" title="variable">P</span></a> <a class="idref" href="Regex.Util.html#l:11"><span class="id" title="variable">l</span></a><a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">)</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">→</span></a><br/>
+&nbsp;&nbsp;<span class="id" title="keyword">∀</span> <a id="l:13" class="idref" href="#l:13"><span class="id" title="binder">l</span></a> : <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#list"><span class="id" title="inductive">list</span></a> <a class="idref" href="Regex.Util.html#A:9"><span class="id" title="variable">A</span></a>, <a class="idref" href="Regex.Util.html#P:10"><span class="id" title="variable">P</span></a> <a class="idref" href="Regex.Util.html#l:13"><span class="id" title="variable">l</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>. <span class="comment">(*&nbsp;AI&nbsp;generated&nbsp;proof&nbsp;*)</span><br/>
+&nbsp;&nbsp;<span class="id" title="tactic">intros</span> <span class="id" title="var">A</span> <span class="id" title="var">P</span> <span class="id" title="var">Hnil</span> <span class="id" title="var">Hstep</span> <span class="id" title="var">l</span>.<br/>
+&nbsp;&nbsp;<span class="comment">(*&nbsp;We&nbsp;perform&nbsp;strong&nbsp;induction&nbsp;on&nbsp;the&nbsp;length&nbsp;of&nbsp;l.&nbsp;*)</span><br/>
+&nbsp;&nbsp;<span class="id" title="var">remember</span> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#length"><span class="id" title="definition">length</span></a> <span class="id" title="var">l</span>) <span class="id" title="keyword">as</span> <span class="id" title="var">n</span> <span class="id" title="var">eqn</span>:<span class="id" title="var">Hn</span>.<br/>
+&nbsp;&nbsp;<span class="comment">(*&nbsp;Define&nbsp;a&nbsp;predicate&nbsp;on&nbsp;nats&nbsp;that&nbsp;says:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Q&nbsp;n&nbsp;:=&nbsp;for&nbsp;all&nbsp;lists&nbsp;of&nbsp;length&nbsp;n,&nbsp;P&nbsp;that&nbsp;list.<br/>
+&nbsp;&nbsp;*)</span><br/>
+&nbsp;&nbsp;<span class="id" title="tactic">set</span> (<span class="id" title="var">Q</span> := <span class="id" title="keyword">fun</span> <a id="n:14" class="idref" href="#n:14"><span class="id" title="binder"><span id="n:16" class="id">n</span></span></a> ⇒ <span class="id" title="keyword">∀</span> <a id="l':15" class="idref" href="#l':15"><span class="id" title="binder"><span id="l':17" class="id">l'</span></span></a>, <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#length"><span class="id" title="definition">length</span></a> <a class="idref" href="Regex.Util.html#l':15"><span class="id" title="variable">l'</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#6cd0f7b28b6092304087c7049437bb1a"><span class="id" title="notation">=</span></a> <a class="idref" href="Regex.Util.html#n:14"><span class="id" title="variable">n</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">→</span></a> <span class="id" title="var">P</span> <a class="idref" href="Regex.Util.html#l':15"><span class="id" title="variable">l'</span></a>).<br/>
+&nbsp;&nbsp;<span class="comment">(*&nbsp;We&nbsp;will&nbsp;prove&nbsp;Q&nbsp;n&nbsp;using&nbsp;strong_induction_nat&nbsp;*)</span><br/>
+&nbsp;&nbsp;<span class="id" title="tactic">assert</span> (<span class="id" title="var">Q</span> <span class="id" title="var">n</span>) <span class="id" title="keyword">as</span> <span class="id" title="var">HQ</span>.<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">apply</span> <a class="idref" href="Regex.Util.html#strong_induction_nat"><span class="id" title="lemma">strong_induction_nat</span></a>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">intro</span> <span class="id" title="var">n0</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">intros</span> <span class="id" title="var">IH</span>. <span class="comment">(*&nbsp;IH&nbsp;:&nbsp;forall&nbsp;k&nbsp;&lt;&nbsp;n0,&nbsp;Q&nbsp;k&nbsp;*)</span><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">unfold</span> <span class="id" title="var">Q</span>. <span class="comment">(*&nbsp;Show:&nbsp;forall&nbsp;l',&nbsp;length&nbsp;l'&nbsp;=&nbsp;n0&nbsp;-&gt;&nbsp;P&nbsp;l'&nbsp;*)</span><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">intros</span> <span class="id" title="var">l'</span> <span class="id" title="var">Hlen</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">destruct</span> <span class="id" title="var">l'</span> <span class="id" title="keyword">as</span> [|<span class="id" title="var">x</span> <span class="id" title="var">xs</span>].<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;- <span class="comment">(*&nbsp;l'&nbsp;=&nbsp;<span class="inlinecode"></span>&nbsp;*)</span><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">simpl</span> <span class="id" title="tactic">in</span> <span class="id" title="var">Hlen</span>. <span class="id" title="tactic">subst</span>. <span class="id" title="tactic">apply</span> <span class="id" title="var">Hnil</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;- <span class="comment">(*&nbsp;l'&nbsp;=&nbsp;x&nbsp;::&nbsp;xs&nbsp;*)</span><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">simpl</span> <span class="id" title="tactic">in</span> <span class="id" title="var">Hlen</span>. <span class="id" title="tactic">subst</span> <span class="id" title="var">n0</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">apply</span> <span class="id" title="var">Hstep</span>. <span class="comment">(*&nbsp;Need&nbsp;∀&nbsp;l'',&nbsp;length&nbsp;l''&nbsp;&lt;&nbsp;S&nbsp;(length&nbsp;xs)&nbsp;→&nbsp;P&nbsp;l''&nbsp;*)</span><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">intros</span> <span class="id" title="var">l''</span> <span class="id" title="var">Hlt</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">(*&nbsp;Use&nbsp;IH&nbsp;on&nbsp;lists&nbsp;of&nbsp;smaller&nbsp;length&nbsp;*)</span><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">apply</span> (<span class="id" title="var">IH</span> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#length"><span class="id" title="definition">length</span></a> <span class="id" title="var">l''</span>)) <span class="id" title="tactic">in</span> <span class="id" title="var">Hlt</span>. <span class="comment">(*&nbsp;Hlt&nbsp;:&nbsp;length&nbsp;l''&nbsp;&lt;&nbsp;S&nbsp;(length&nbsp;xs)&nbsp;*)</span><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">unfold</span> <span class="id" title="var">Q</span> <span class="id" title="tactic">in</span> <span class="id" title="var">Hlt</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">apply</span> <span class="id" title="var">Hlt</span>. <span class="id" title="tactic">reflexivity</span>.<br/>
+&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">unfold</span> <span class="id" title="var">Q</span> <span class="id" title="tactic">in</span> <span class="id" title="var">HQ</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">apply</span> <span class="id" title="var">HQ</span>. <span class="id" title="tactic">symmetry</span>. <span class="id" title="tactic">assumption</span>.<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" title="keyword">Ltac</span> <span class="id" title="var">strong_induction</span> <span class="id" title="var">x</span> :=<br/>
+&nbsp;&nbsp;<span class="id" title="keyword">match</span> <span class="id" title="keyword">type</span> <span class="id" title="keyword">of</span> <span class="id" title="var">x</span> <span class="id" title="keyword">with</span><br/>
+&nbsp;&nbsp;| <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#nat"><span class="id" title="inductive">nat</span></a> ⇒<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">induction</span> <span class="id" title="var">x</span> <span class="id" title="keyword">using</span> <a class="idref" href="Regex.Util.html#strong_induction_nat"><span class="id" title="lemma">strong_induction_nat</span></a><br/>
+&nbsp;&nbsp;| <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#list"><span class="id" title="inductive">list</span></a> <span class="id" title="var">_</span> ⇒<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">induction</span> <span class="id" title="var">x</span> <span class="id" title="keyword">using</span> <a class="idref" href="Regex.Util.html#strong_induction_list"><span class="id" title="lemma">strong_induction_list</span></a><br/>
+&nbsp;&nbsp;<span class="id" title="keyword">end</span>.<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+<a id="lab3"></a><h2 class="section">Useful lemmas about <span class="inlinecode"><a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Lists.ListDef.html#firstn"><span class="id" title="definition">firstn</span></a></span> and <span class="inlinecode"><a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Lists.ListDef.html#skipn"><span class="id" title="definition">skipn</span></a></span> that should be standard</h2>
+
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Lemma</span> <a id="firstn_length_concat" class="idref" href="#firstn_length_concat"><span class="id" title="lemma">firstn_length_concat</span></a> : <span class="id" title="keyword">∀</span> (<a id="A:18" class="idref" href="#A:18"><span class="id" title="binder">A</span></a> : <span class="id" title="keyword">Type</span>) (<a id="w1:19" class="idref" href="#w1:19"><span class="id" title="binder">w1</span></a> <a id="w2:20" class="idref" href="#w2:20"><span class="id" title="binder">w2</span></a> : <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#list"><span class="id" title="inductive">list</span></a> <a class="idref" href="Regex.Util.html#A:18"><span class="id" title="variable">A</span></a>),<br/>
+&nbsp;&nbsp;<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Lists.ListDef.html#firstn"><span class="id" title="definition">firstn</span></a> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#length"><span class="id" title="definition">length</span></a> <a class="idref" href="Regex.Util.html#w1:19"><span class="id" title="variable">w1</span></a>) (<a class="idref" href="Regex.Util.html#w1:19"><span class="id" title="variable">w1</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#bc347c51eaf667706ae54503b26d52c6"><span class="id" title="notation">++</span></a> <a class="idref" href="Regex.Util.html#w2:20"><span class="id" title="variable">w2</span></a>) <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#6cd0f7b28b6092304087c7049437bb1a"><span class="id" title="notation">=</span></a> <a class="idref" href="Regex.Util.html#w1:19"><span class="id" title="variable">w1</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">intros</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">rewrite</span> <span class="id" title="lemma">firstn_app</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">replace</span> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#length"><span class="id" title="definition">length</span></a> <span class="id" title="var">w1</span> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Peano.html#::nat_scope:x_'-'_x"><span class="id" title="notation">-</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#length"><span class="id" title="definition">length</span></a> <span class="id" title="var">w1</span>) <span class="id" title="keyword">with</span> 0 <span class="id" title="tactic">by</span> <span class="id" title="var">lia</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">rewrite</span> <span class="id" title="lemma">firstn_all</span>. <span class="id" title="tactic">simpl</span>. <span class="id" title="tactic">apply</span> <span class="id" title="lemma">app_nil_r</span>.<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" title="keyword">Lemma</span> <a id="skipn_length_concat" class="idref" href="#skipn_length_concat"><span class="id" title="lemma">skipn_length_concat</span></a> : <span class="id" title="keyword">∀</span> (<a id="A:21" class="idref" href="#A:21"><span class="id" title="binder">A</span></a> : <span class="id" title="keyword">Type</span>) (<a id="w1:22" class="idref" href="#w1:22"><span class="id" title="binder">w1</span></a> <a id="w2:23" class="idref" href="#w2:23"><span class="id" title="binder">w2</span></a> : <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#list"><span class="id" title="inductive">list</span></a> <a class="idref" href="Regex.Util.html#A:21"><span class="id" title="variable">A</span></a>),<br/>
+&nbsp;&nbsp;<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Lists.ListDef.html#skipn"><span class="id" title="definition">skipn</span></a> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#length"><span class="id" title="definition">length</span></a> <a class="idref" href="Regex.Util.html#w1:22"><span class="id" title="variable">w1</span></a>) (<a class="idref" href="Regex.Util.html#w1:22"><span class="id" title="variable">w1</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#bc347c51eaf667706ae54503b26d52c6"><span class="id" title="notation">++</span></a> <a class="idref" href="Regex.Util.html#w2:23"><span class="id" title="variable">w2</span></a>) <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#6cd0f7b28b6092304087c7049437bb1a"><span class="id" title="notation">=</span></a> <a class="idref" href="Regex.Util.html#w2:23"><span class="id" title="variable">w2</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">intros</span> <span class="id" title="var">A</span> <span class="id" title="var">w1</span> <span class="id" title="var">w2</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">induction</span> <span class="id" title="var">w1</span> <span class="id" title="keyword">as</span> [|<span class="id" title="var">x</span> <span class="id" title="var">w1'</span> <span class="id" title="var">IH</span>].<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">simpl</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">reflexivity</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">simpl</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">rewrite</span> <span class="id" title="var">IH</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">reflexivity</span>.<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+<a id="lab4"></a><h2 class="section">Helper lemma for the correctness of accept.</h2>
+
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Lemma</span> <a id="concat_filter_nonempty" class="idref" href="#concat_filter_nonempty"><span class="id" title="lemma">concat_filter_nonempty</span></a> {<a id="A:24" class="idref" href="#A:24"><span class="id" title="binder">A</span></a>} (<a id="ws:25" class="idref" href="#ws:25"><span class="id" title="binder">ws</span></a> : <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#list"><span class="id" title="inductive">list</span></a> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#list"><span class="id" title="inductive">list</span></a> <a class="idref" href="Regex.Util.html#A:24"><span class="id" title="variable">A</span></a>)) :<br/>
+&nbsp;&nbsp;<span class="id" title="definition">concat</span> (<span class="id" title="definition">filter</span> (<span class="id" title="keyword">fun</span> <a id="x:26" class="idref" href="#x:26"><span class="id" title="binder">x</span></a> ⇒ <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#negb"><span class="id" title="definition">negb</span></a> (<span class="id" title="keyword">match</span> <a class="idref" href="Regex.Util.html#x:26"><span class="id" title="variable">x</span></a> <span class="id" title="keyword">with</span> <span class="id" title="notation">[]</span> ⇒ <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#true"><span class="id" title="constructor">true</span></a> | <span class="id" title="var">_</span> ⇒ <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#false"><span class="id" title="constructor">false</span></a> <span class="id" title="keyword">end</span>)) <a class="idref" href="Regex.Util.html#ws:25"><span class="id" title="variable">ws</span></a>)<br/>
+&nbsp;&nbsp;<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#6cd0f7b28b6092304087c7049437bb1a"><span class="id" title="notation">=</span></a> <span class="id" title="definition">concat</span> <a class="idref" href="Regex.Util.html#ws:25"><span class="id" title="variable">ws</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">induction</span> <span class="id" title="var">ws</span> <span class="id" title="keyword">as</span> [| <span class="id" title="var">x</span> <span class="id" title="var">ws</span> <span class="id" title="var">IH</span>]; <span class="id" title="tactic">simpl</span>; [<span class="id" title="tactic">reflexivity</span> |].<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">destruct</span> <span class="id" title="var">x</span> <span class="id" title="keyword">as</span> [| <span class="id" title="var">a</span> <span class="id" title="var">x'</span>]; <span class="id" title="tactic">simpl</span>; [<span class="id" title="tactic">exact</span> <span class="id" title="var">IH</span> |].<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">rewrite</span> <span class="id" title="var">IH</span>. <span class="id" title="tactic">reflexivity</span>.<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+</div>
+</div>
+</div>
+</body>
+</html>

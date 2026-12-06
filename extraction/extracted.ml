@@ -10,6 +10,16 @@ type nat =
 type ('a, 'b) prod =
 | Pair of 'a * 'b
 
+(** val fst : ('a1, 'a2) prod -> 'a1 **)
+
+let fst = function
+| Pair (x, _) -> x
+
+(** val snd : ('a1, 'a2) prod -> 'a2 **)
+
+let snd = function
+| Pair (_, y) -> y
+
 type 'a list =
 | Nil
 | Cons of 'a * 'a list
@@ -26,9 +36,6 @@ let rec app l m =
   match l with
   | Nil -> m
   | Cons (a, l1) -> Cons (a, (app l1 m))
-
-type 'a sig0 = 'a
-  (* singleton inductive, whose constructor was exist *)
 
 type sumbool =
 | Left
@@ -89,70 +96,40 @@ let rec forallb f = function
                    | False -> False)
 
 type 'a reg =
+| Nil0
 | Eps
 | Sym of 'a
 | Alt of 'a reg * 'a reg
 | Seq of 'a reg * 'a reg
 | Rep of 'a reg
 
-type 'a valid_split = ('a list, 'a list) prod
+(** val f_split : 'a1 list -> nat -> ('a1 list, 'a1 list) prod **)
 
-(** val f_split : 'a1 list -> nat -> 'a1 valid_split **)
+let f_split w x =
+  Pair ((firstn x w), (skipn x w))
 
-let f_split l x =
-  Pair ((firstn x l), (skipn x l))
+(** val generate_all_splits : 'a1 list -> ('a1 list, 'a1 list) prod list **)
 
-type 'a splits_result = 'a valid_split list
+let generate_all_splits w =
+  map (f_split w) (seq O (add (length w) (S O)))
 
-(** val splits : 'a1 list -> 'a1 splits_result **)
+(** val add_in : 'a1 -> 'a1 list list -> 'a1 list list **)
 
-let splits l =
-  map (f_split l) (seq O (add (length l) (S O)))
+let add_in e = function
+| Nil -> Cons ((Cons (e, Nil)), Nil)
+| Cons (h, t) -> Cons ((Cons (e, h)), t)
 
-type 'a valid_ps = 'a list list
+(** val add_out : 'a1 -> 'a1 list list -> 'a1 list list **)
 
-(** val ps_empty : 'a1 valid_ps **)
-
-let ps_empty =
-  Nil
-
-(** val ps_singleton : 'a1 -> 'a1 valid_ps **)
-
-let ps_singleton e =
-  Cons ((Cons (e, Nil)), Nil)
-
-(** val add_in : 'a1 list -> 'a1 -> 'a1 valid_ps -> 'a1 valid_ps **)
-
-let add_in _ e = function
-| Nil -> ps_singleton e
-| Cons (l, l0) -> Cons ((Cons (e, l)), l0)
-
-(** val add_out : 'a1 list -> 'a1 -> 'a1 valid_ps -> 'a1 valid_ps **)
-
-let add_out _ e ps =
+let add_out e ps =
   Cons ((Cons (e, Nil)), ps)
 
-type 'a parts_result = 'a valid_ps list
+(** val generate_all_parts : 'a1 list -> 'a1 list list list **)
 
-(** val extend : 'a1 -> 'a1 list -> 'a1 parts_result -> 'a1 parts_result **)
-
-let extend e l result =
-  match l with
-  | Nil -> Cons ((ps_singleton e), Nil)
-  | Cons (a, l0) ->
-    app (map (add_in (Cons (a, l0)) e) result)
-      (map (add_out (Cons (a, l0)) e) result)
-
-(** val parts_result_empty : 'a1 parts_result **)
-
-let parts_result_empty =
-  Cons (ps_empty, Nil)
-
-(** val parts : 'a1 list -> 'a1 parts_result **)
-
-let rec parts = function
-| Nil -> parts_result_empty
-| Cons (h, t) -> let prec_parts = parts t in extend h t prec_parts
+let rec generate_all_parts = function
+| Nil -> Cons (Nil, Nil)
+| Cons (e, t) ->
+  let r = generate_all_parts t in app (map (add_in e) r) (map (add_out e) r)
 
 (** val eqb : ('a1 -> 'a1 -> sumbool) -> 'a1 -> 'a1 -> bool **)
 
@@ -165,6 +142,7 @@ let eqb eqDec x y =
 
 let rec acceptb eqDec r w =
   match r with
+  | Nil0 -> False
   | Eps -> (match w with
             | Nil -> True
             | Cons (_, _) -> False)
@@ -180,13 +158,10 @@ let rec acceptb eqDec r w =
      | True -> True
      | False -> acceptb eqDec r2 w)
   | Seq (r1, r2) ->
-    let ss = splits w in
-    existsb (fun s ->
-      let Pair (w1, w2) = s in
-      (match acceptb eqDec r1 w1 with
-       | True -> acceptb eqDec r2 w2
-       | False -> False))
-      ss
+    existsb (fun lr ->
+      match acceptb eqDec r1 (fst lr) with
+      | True -> acceptb eqDec r2 (snd lr)
+      | False -> False) (generate_all_splits w)
   | Rep r' ->
-    let ps = parts w in
-    existsb (fun p -> forallb (fun wi -> acceptb eqDec r' wi) p) ps
+    existsb (fun ws -> forallb (fun wi -> acceptb eqDec r' wi) ws)
+      (generate_all_parts w)

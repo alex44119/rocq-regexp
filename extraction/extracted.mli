@@ -10,6 +10,10 @@ type nat =
 type ('a, 'b) prod =
 | Pair of 'a * 'b
 
+val fst : ('a1, 'a2) prod -> 'a1
+
+val snd : ('a1, 'a2) prod -> 'a2
+
 type 'a list =
 | Nil
 | Cons of 'a * 'a list
@@ -17,9 +21,6 @@ type 'a list =
 val length : 'a1 list -> nat
 
 val app : 'a1 list -> 'a1 list -> 'a1 list
-
-type 'a sig0 = 'a
-  (* singleton inductive, whose constructor was exist *)
 
 type sumbool =
 | Left
@@ -40,37 +41,22 @@ val existsb : ('a1 -> bool) -> 'a1 list -> bool
 val forallb : ('a1 -> bool) -> 'a1 list -> bool
 
 type 'a reg =
+| Nil0
 | Eps
 | Sym of 'a
 | Alt of 'a reg * 'a reg
 | Seq of 'a reg * 'a reg
 | Rep of 'a reg
 
-type 'a valid_split = ('a list, 'a list) prod
+val f_split : 'a1 list -> nat -> ('a1 list, 'a1 list) prod
 
-val f_split : 'a1 list -> nat -> 'a1 valid_split
+val generate_all_splits : 'a1 list -> ('a1 list, 'a1 list) prod list
 
-type 'a splits_result = 'a valid_split list
+val add_in : 'a1 -> 'a1 list list -> 'a1 list list
 
-val splits : 'a1 list -> 'a1 splits_result
+val add_out : 'a1 -> 'a1 list list -> 'a1 list list
 
-type 'a valid_ps = 'a list list
-
-val ps_empty : 'a1 valid_ps
-
-val ps_singleton : 'a1 -> 'a1 valid_ps
-
-val add_in : 'a1 list -> 'a1 -> 'a1 valid_ps -> 'a1 valid_ps
-
-val add_out : 'a1 list -> 'a1 -> 'a1 valid_ps -> 'a1 valid_ps
-
-type 'a parts_result = 'a valid_ps list
-
-val extend : 'a1 -> 'a1 list -> 'a1 parts_result -> 'a1 parts_result
-
-val parts_result_empty : 'a1 parts_result
-
-val parts : 'a1 list -> 'a1 parts_result
+val generate_all_parts : 'a1 list -> 'a1 list list list
 
 val eqb : ('a1 -> 'a1 -> sumbool) -> 'a1 -> 'a1 -> bool
 
