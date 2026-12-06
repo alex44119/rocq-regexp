@@ -1,5 +1,5 @@
 -R theories Regex
---rocq-package rocq-marked-regexp
+--rocq-package rocq-regexp
 theories/Util.v
 theories/Reg.v
 theories/RegAccept.v

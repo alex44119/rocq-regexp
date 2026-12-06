@@ -7,7 +7,7 @@
 
 # Regular Expressions in Rocq
 
-[![GitHub](https://img.shields.io/badge/GitHub-depot-blue?logo=github)](https://github.com/alex44119/rocq-marked-regexp)
+[![GitHub](https://img.shields.io/badge/GitHub-depot-blue?logo=github)](https://github.com/alex44119/rocq-regexp)
 
 ## Description
 

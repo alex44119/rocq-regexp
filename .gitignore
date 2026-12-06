@@ -2,6 +2,7 @@
 _build/
 Makefile.rocq
 Makefile.rocq.conf
+META.rocq-regexp
 
 # Default coq gitignores
 Makefile.rocq
